@@ -15,3 +15,24 @@
 ## Conectores e Integrações Externas (CONEC)
 
 - **DP-CONEC-001** — O acoplamento com bibliotecas e APIs externas deve ser limitado por meio de conectores (adapters/gateways), isolando o restante da aplicação de mudanças nessas dependências.
+
+## Banco de Dados (BD)
+
+- **DP-BD-001** — O sistema deve utilizar PostgreSQL como banco de dados.
+- **DP-BD-002** — O esquema do banco deve ser versionado com Flyway, por meio de migrations em `src/main/resources/db/migration`. O Hibernate apenas valida o esquema (`ddl-auto: validate`).
+
+## Ambientes (AMB)
+
+- **DP-AMB-001** — A aplicação deve ter os perfis `dev` (padrão), `test` e `prod`, cada um com sua própria configuração. Desenvolvimento e testes usam bancos separados.
+- **DP-AMB-002** — Senhas e demais credenciais não devem ser versionadas, sendo fornecidas por variáveis de ambiente.
+
+## Log (LOG)
+
+- **DP-LOG-001** — O sistema de log deve utilizar SLF4J com Logback.
+- **DP-LOG-002** — Em `dev`, o log vai para o console, com nível `DEBUG` para o código do Chronos e para o SQL; em `test`, para o console, com nível `WARN`; em `prod`, para o console e para arquivo, com nível `INFO`, rotação diária e retenção de 30 dias.
+- **DP-LOG-003** — Os logs não devem conter senhas, tokens ou dados pessoais (ex: nome, e-mail, RA).
+
+## API (API)
+
+- **DP-API-001** — A API deve ser documentada com OpenAPI, por meio do springdoc (Swagger UI).
+- **DP-API-002** — O Swagger UI e o `/v3/api-docs` devem estar disponíveis apenas no perfil `dev`.
