@@ -7,10 +7,11 @@
 ## Estrutura de Módulos (MOD)
 
 - **DP-MOD-001** — O sistema deve ser dividido em módulos de domínio (ex: `user`), cada um encapsulando suas próprias camadas e artefatos internos.
-- **DP-MOD-002** — Dentro de cada módulo, as classes devem ser organizadas em pastas por tipo: `controller`, `service`, `entity`, `mapper`, `enums` e `dto`, permitindo múltiplas classes do mesmo tipo dentro de cada pasta.
+- **DP-MOD-002** — Dentro de cada módulo, as classes devem ser organizadas em pastas por tipo: `controller`, `service`, `repository`, `entity`, `mapper`, `enums` e `dto`, permitindo múltiplas classes do mesmo tipo dentro de cada pasta.
 - **DP-MOD-003** — A pasta `dto` de cada módulo deve ser subdividida em `request` e `response`.
 - **DP-MOD-004** — Serviços devem ser nomeados por ação/caso de uso (ex: `RegisterUserService`), evitando um serviço único e genérico por entidade.
 - **DP-MOD-005** — Deve haver mappers dedicados para conversão entre entidades e DTOs.
+- **DP-MOD-006** — Os módulos de domínio são `user`, `auth`, `academic`, `enrollment` e `calendar`. O módulo `auth` contém apenas `controller`, `service` e `dto`. Código comum fica em `shared` e configurações em `config`.
 
 ## Conectores e Integrações Externas (CONEC)
 

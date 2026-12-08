@@ -77,13 +77,22 @@ O projeto segue uma arquitetura em camadas por domínio (`controller` → `servi
 ```
 src/main/java/com/marcus/chronos/
  ├─ ChronosApplication.java
- └─ user/
-    ├─ controller/      # Endpoints REST
+ ├─ config/              # Configurações da aplicação
+ ├─ shared/exception/    # Tratamento de erros comum
+ ├─ user/                # Usuários e aprovação de cadastro
+ ├─ auth/                # Autenticação e tokens (controller, service, dto)
+ ├─ academic/            # Cidade, campus, disciplina, turma e vínculos
+ ├─ enrollment/          # Acompanhamento de turmas
+ └─ calendar/            # Eventos acadêmicos e histórico
+
+Cada módulo de domínio:
+    ├─ controller/       # Endpoints REST
     ├─ dto/
-    │  ├─ request/       # Objetos de entrada das requisições
-    │  └─ response/
+    │  ├─ request/       # Objetos de entrada
+    │  └─ response/      # Objetos de saída
     ├─ entity/           # Entidades JPA
-    ├─ enums/            # Enumerações (ex: papéis de usuário)
+    ├─ enums/            # Enumerações
+    ├─ mapper/           # Conversão entre entidades e DTOs
     ├─ repository/       # Interfaces Spring Data JPA
     └─ service/          # Regras de negócio
 ```
