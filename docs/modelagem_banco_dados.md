@@ -175,3 +175,4 @@ erDiagram
 - Em aberto: como tratar, no cadastro em massa, um RA que ainda não tem conta (`email` e `password_hash` são obrigatórios).
 - Em aberto: como criar o primeiro administrador (`RN-CAD-001`).
 - `DISCIPLINE.campus_id` torna a disciplina já escopada por campus/cidade (via `CAMPUS.city_id`); `SCHOOL_CLASS` herda esse escopo por meio de `DISCIPLINE`, evitando duplicar a referência de campus/cidade na turma.
+- O sistema não rastreia "período do curso" do aluno (ex: 3º período) em nenhuma entidade. A composição de uma turma não é restrita por período — ela reflete apenas a matrícula real registrada em `CLASS_ENROLLMENT`, contemplando naturalmente casos de dependência, adiantamento e disciplinas eletivas sem necessidade de regra adicional.
