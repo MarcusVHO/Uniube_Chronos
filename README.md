@@ -60,6 +60,10 @@ O **Chronos** resolve esse problema oferecendo um calendário didático onde **p
 | Linguagem | Java 21 |
 | Framework | Spring Boot 4.1.2 |
 | Persistência | Spring Data JPA |
+| Banco de dados | PostgreSQL |
+| Migrations | Flyway |
+| Log | SLF4J + Logback |
+| Documentação da API | OpenAPI / Swagger UI (springdoc) |
 | Validação | Spring Validation |
 | Boilerplate | Lombok |
 | Build | Maven (`mvnw`) |
