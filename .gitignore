@@ -3,3 +3,5 @@ target
 graphify-out
 .claude
 .claude/*
+.env
+logs/
