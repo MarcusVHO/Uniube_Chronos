@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/chronos_dev}
+    username: ${DB_USERNAME:chronos}
+    password: ${DB_PASSWORD}
+
+logging:
+  level:
+    com.marcus.chronos: DEBUG
+    org.hibernate.SQL: DEBUG
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
