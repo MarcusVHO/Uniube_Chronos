@@ -93,6 +93,7 @@ O levantamento de requisitos do projeto está versionado em [`docs/`](./docs):
 | [`requisitos_funcionais.md`](./docs/requisitos_funcionais.md) | O que o sistema faz | `RF-GRUPO-NNN` |
 | [`requisitos_nao_funcionais.md`](./docs/requisitos_nao_funcionais.md) | Atributos de qualidade (segurança, desempenho, usabilidade...) | `RNF-GRUPO-NNN` |
 | [`regras_de_negocio.md`](./docs/regras_de_negocio.md) | Restrições e políticas de negócio | `RN-GRUPO-NNN` |
+| [`decisoes_de_projeto.md`](./docs/decisoes_de_projeto.md) | Decisões de arquitetura, estrutura e padrões do código | `DP-GRUPO-NNN` |
 
 ## 🗺️ Roadmap
 
