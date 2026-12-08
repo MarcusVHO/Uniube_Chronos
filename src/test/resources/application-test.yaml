@@ -1,6 +1,8 @@
 spring:
+  config:
+    import: optional:file:.env[.properties]
   datasource:
-    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/chronos_test}
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5433/chronos_test}
     username: ${DB_USERNAME:chronos}
     password: ${DB_PASSWORD}
 

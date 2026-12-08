@@ -28,7 +28,7 @@ erDiagram
 
 ## Dicionário de dados
 
-### USER *(entidade já existente — requer evolução)*
+### USER *(tabela `users`, pois `user` é palavra reservada no PostgreSQL)*
 
 | Campo | Tipo | Restrições |
 |---|---|---|
@@ -37,9 +37,9 @@ erDiagram
 | email | VARCHAR(150) | NOT NULL, UNIQUE *(a adicionar)* |
 | password_hash | VARCHAR(255) | NOT NULL |
 | role | VARCHAR(20) | NOT NULL — enum `ADMIN`, `GESTOR`, `DOCENTE`, `ESTUDANTE` *(`GESTOR` a adicionar ao enum atual)* |
-| ra | VARCHAR(20) | NULLABLE — preenchido apenas quando `role = ESTUDANTE` |
+| ra | VARCHAR(20) | NULLABLE, UNIQUE — preenchido apenas quando `role = ESTUDANTE` |
 | status | VARCHAR(20) | NOT NULL — enum `PENDENTE`, `ATIVO`, `INATIVO`, `REJEITADO` *(a adicionar)* |
-| approved_by_id | BIGINT | FK → `user.id`, NULLABLE |
+| approved_by_id | BIGINT | FK → `users.id`, NULLABLE |
 | approved_at | TIMESTAMP | NULLABLE |
 | rejection_reason | VARCHAR(255) | NULLABLE |
 | created_at | TIMESTAMP | NOT NULL |
@@ -53,6 +53,8 @@ erDiagram
 | name | VARCHAR(100) | NOT NULL |
 | state | VARCHAR(2) | NOT NULL |
 
+- UNIQUE (`name`, `state`)
+
 ### CAMPUS
 
 | Campo | Tipo | Restrições |
@@ -60,6 +62,8 @@ erDiagram
 | id | BIGINT | PK |
 | name | VARCHAR(100) | NOT NULL |
 | city_id | BIGINT | FK → `city.id`, NOT NULL |
+
+- UNIQUE (`name`, `city_id`)
 
 ### SUBJECT *("disciplina mãe")*
 
@@ -79,6 +83,8 @@ erDiagram
 | type | VARCHAR(20) | NOT NULL — enum `THEORETICAL`, `PRACTICAL` |
 | code | VARCHAR(20) | NOT NULL |
 
+- UNIQUE (`subject_id`, `campus_id`, `type`)
+
 ### SCHOOL_CLASS *(turma)*
 
 | Campo | Tipo | Restrições |
@@ -89,12 +95,14 @@ erDiagram
 | period | VARCHAR(10) | NOT NULL — ex: `2026.2` |
 | shift | VARCHAR(20) | NOT NULL — enum `MORNING`, `AFTERNOON`, `EVENING` |
 
+- UNIQUE (`discipline_id`, `code`, `period`)
+
 ### PROFESSOR_DISCIPLINE *(vínculo professor–disciplina)*
 
 | Campo | Tipo | Restrições |
 |---|---|---|
 | id | BIGINT | PK |
-| professor_id | BIGINT | FK → `user.id`, NOT NULL |
+| professor_id | BIGINT | FK → `users.id`, NOT NULL |
 | discipline_id | BIGINT | FK → `discipline.id`, NOT NULL |
 | created_at | TIMESTAMP | NOT NULL |
 
@@ -105,7 +113,7 @@ erDiagram
 | Campo | Tipo | Restrições |
 |---|---|---|
 | id | BIGINT | PK |
-| professor_id | BIGINT | FK → `user.id`, NOT NULL |
+| professor_id | BIGINT | FK → `users.id`, NOT NULL |
 | school_class_id | BIGINT | FK → `school_class.id`, NOT NULL |
 | created_at | TIMESTAMP | NOT NULL |
 
@@ -116,11 +124,11 @@ erDiagram
 | Campo | Tipo | Restrições |
 |---|---|---|
 | id | BIGINT | PK |
-| student_id | BIGINT | FK → `user.id`, NOT NULL |
+| student_id | BIGINT | FK → `users.id`, NOT NULL |
 | school_class_id | BIGINT | FK → `school_class.id`, NOT NULL |
 | status | VARCHAR(20) | NOT NULL — enum `PENDING`, `APPROVED`, `REJECTED`, `CANCELED` |
 | origin | VARCHAR(20) | NOT NULL — enum `REQUEST`, `BULK_IMPORT` |
-| approved_by_id | BIGINT | FK → `user.id`, NULLABLE |
+| approved_by_id | BIGINT | FK → `users.id`, NULLABLE |
 | rejection_reason | VARCHAR(255) | NULLABLE |
 | requested_at | TIMESTAMP | NOT NULL |
 | responded_at | TIMESTAMP | NULLABLE |
@@ -140,12 +148,13 @@ erDiagram
 | school_class_id | BIGINT | FK → `school_class.id`, NULLABLE |
 | campus_id | BIGINT | FK → `campus.id`, NULLABLE |
 | city_id | BIGINT | FK → `city.id`, NULLABLE |
-| created_by_id | BIGINT | FK → `user.id`, NOT NULL |
+| created_by_id | BIGINT | FK → `users.id`, NOT NULL |
 | created_at | TIMESTAMP | NOT NULL |
 | updated_at | TIMESTAMP | NOT NULL |
 | canceled_at | TIMESTAMP | NULLABLE |
 
-- Regra de negócio: ao menos um entre `school_class_id`, `campus_id` ou `city_id` deve estar preenchido (validação na camada de serviço).
+- Regra de negócio: ao menos um entre `school_class_id`, `campus_id` ou `city_id` deve estar preenchido (validação na camada de serviço e por `CHECK` no banco).
+- `CHECK` (`end_date >= start_date`).
 
 ### ACADEMIC_EVENT_HISTORY *(histórico de alterações)*
 
@@ -153,14 +162,16 @@ erDiagram
 |---|---|---|
 | id | BIGINT | PK |
 | event_id | BIGINT | FK → `academic_event.id`, NOT NULL |
-| user_id | BIGINT | FK → `user.id`, NOT NULL |
+| user_id | BIGINT | FK → `users.id`, NOT NULL |
 | action | VARCHAR(20) | NOT NULL — enum `CREATED`, `UPDATED`, `CANCELED` |
 | occurred_at | TIMESTAMP | NOT NULL |
 | details | TEXT | NULLABLE — snapshot/descrição da alteração |
 
 ## Observações e pontos em aberto
 
-- O enum `UserRole` atual (`ADMIN`, `DOCENTE`, `ESTUDANTE`) precisa ser ampliado com o valor `GESTOR`.
-- A entidade `User` atual não possui os campos `email`, `status`, `ra`, `approved_by_id`, `approved_at`, `rejection_reason`, `created_at` e `updated_at` — evolução necessária para suportar os fluxos de aprovação e inativação já documentados em `regras_de_negocio.md`.
-- O SGBD ainda não foi definido (ver `requisitos_nao_funcionais.md`); os tipos usados aqui são genéricos e compatíveis com PostgreSQL ou MySQL.
+- O SGBD é o PostgreSQL (`DP-BD-001`). O esquema é criado pela migration `V1__create_initial_schema.sql`.
+- Os campos de enum têm `CHECK` no banco; um novo valor exige nova migration.
+- As chaves estrangeiras são indexadas.
+- Em aberto: como tratar, no cadastro em massa, um RA que ainda não tem conta (`email` e `password_hash` são obrigatórios).
+- Em aberto: como criar o primeiro administrador (`RN-CAD-001`).
 - `DISCIPLINE.campus_id` torna a disciplina já escopada por campus/cidade (via `CAMPUS.city_id`); `SCHOOL_CLASS` herda esse escopo por meio de `DISCIPLINE`, evitando duplicar a referência de campus/cidade na turma.

@@ -88,6 +88,20 @@ src/main/java/com/marcus/chronos/
     └─ service/          # Regras de negócio
 ```
 
+## 🚀 Como executar
+
+Pré-requisitos: Java 21, Maven e Docker.
+
+```bash
+cp .env.example .env              # defina DB_PASSWORD (apenas na primeira vez)
+docker compose up -d --wait       # PostgreSQL na porta 5433
+mvn spring-boot:run
+```
+
+Os perfis `dev` e `test` leem o `.env` da raiz do projeto. Em produção, use variáveis de ambiente.
+
+Swagger UI (perfil `dev`): http://localhost:8080/swagger-ui.html
+
 ## 📚 Documentação
 
 O levantamento de requisitos do projeto está versionado em [`docs/`](./docs):
