@@ -1,1 +1,5 @@
-logs/
+target
+.idea
+graphify-out
+.claude
+.claude/*
