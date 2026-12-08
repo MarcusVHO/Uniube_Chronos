@@ -20,6 +20,7 @@
 
 - **DP-BD-001** — O sistema deve utilizar PostgreSQL como banco de dados.
 - **DP-BD-002** — O esquema do banco deve ser versionado com Flyway, por meio de migrations em `src/main/resources/db/migration`. O Hibernate apenas valida o esquema (`ddl-auto: validate`).
+- **DP-BD-003** — O banco de desenvolvimento e de testes deve rodar em container, com Docker Compose.
 
 ## Ambientes (AMB)
 
