@@ -382,10 +382,10 @@ Como usuário, quero redefinir minha senha quando a esquecer
 para recuperar o acesso ao sistema.
 
 ## Critérios de aceitação
-- [ ] Solicitação por RA, com envio do link ao e-mail cadastrado
-- [ ] A resposta não revela se o RA existe
-- [ ] Token de uso único e com validade
-- [ ] Redefinir a senha encerra todas as sessões do usuário
+- [x] Solicitação por RA, com envio do link ao e-mail cadastrado
+- [x] A resposta não revela se o RA existe
+- [x] Token de uso único e com validade
+- [x] Redefinir a senha encerra todas as sessões do usuário
 
 ## Prioridade
 Baixa
@@ -395,9 +395,9 @@ Baixa
 - Regras de negócio: RN-CAD-006
 
 ## Tasks
-- [ ] **infra:** envio de e-mail
-- [ ] **build:** migration do token de redefinição
-- [ ] **feat:** solicitar e redefinir senha
+- [x] **infra:** envio de e-mail
+- [x] **build:** migration do token de redefinição
+- [x] **feat:** solicitar e redefinir senha
 
 ---
 

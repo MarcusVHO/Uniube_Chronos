@@ -16,6 +16,11 @@ chronos:
       secret: segredo-exclusivo-dos-testes-automatizados
       expiration: 15m
       refresh-expiration: 7d
+    password-reset-expiration: 30m
+  frontend:
+    reset-url: http://frontend.test/redefinir-senha
+  mail:
+    from: no-reply@chronos.test
   admin:
     ra: ""
     name: ""
