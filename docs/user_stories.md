@@ -435,10 +435,10 @@ Como administrador, quero cadastrar cidades e campi
 para organizar onde as disciplinas são ofertadas.
 
 ## Critérios de aceitação
-- [ ] Cidade com nome e UF obrigatórios, sem repetição
-- [ ] Campus vinculado a uma cidade, com nome único nela
-- [ ] Listar cidades e campi
-- [ ] Apenas administrador cadastra
+- [x] Cidade com nome e UF obrigatórios, sem repetição
+- [x] Campus vinculado a uma cidade, com nome único nela
+- [x] Listar cidades e campi
+- [x] Apenas administrador cadastra
 
 ## Prioridade
 Alta
@@ -448,8 +448,8 @@ Alta
 - Regras de negócio: RN-CAD-003, RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** cadastrar e listar cidades
-- [ ] **feat:** cadastrar e listar campi
+- [x] **feat:** cadastrar e listar cidades
+- [x] **feat:** cadastrar e listar campi
 
 ---
 
