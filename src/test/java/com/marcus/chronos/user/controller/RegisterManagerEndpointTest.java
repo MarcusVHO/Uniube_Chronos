@@ -1,0 +1,97 @@
+package com.marcus.chronos.user.controller;
+
+import com.marcus.chronos.user.entity.User;
+import com.marcus.chronos.user.repository.UserRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.context.WebApplicationContext;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest
+@ActiveProfiles("test")
+@Transactional
+class RegisterManagerEndpointTest {
+
+    private static final String BODY = """
+            {"ra":"1234","name":"Ana","email":"gestora@teste.com","password":"senha-secreta"}""";
+
+    @Autowired
+    private WebApplicationContext context;
+
+    @Autowired
+    private UserRepository repository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    private MockMvc mockMvc;
+
+    @BeforeEach
+    void setUp() {
+        mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
+    }
+
+    @Test
+    void createsManager() throws Exception {
+        register(BODY)
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.role").value("GESTOR"))
+                .andExpect(jsonPath("$.status").value("ATIVO"))
+                .andExpect(jsonPath("$.passwordHash").doesNotExist());
+
+        User saved = repository.findByEmail("gestora@teste.com").orElseThrow();
+        assertTrue(passwordEncoder.matches("senha-secreta", saved.getPasswordHash()));
+    }
+
+    @Test
+    void rejectsDuplicatedEmail() throws Exception {
+        register(BODY);
+
+        register(BODY.replace("1234", "5678"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.mensagem").value("EMAIL_JA_CADASTRADO"));
+    }
+
+    @Test
+    void rejectsDuplicatedRa() throws Exception {
+        register(BODY);
+
+        register(BODY.replace("gestora@", "outra@"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.mensagem").value("RA_JA_CADASTRADO"));
+    }
+
+    @Test
+    void rejectsMissingRa() throws Exception {
+        register(BODY.replace("\"ra\":\"1234\",", ""))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.descricao").value("Campos inválidos: ra é obrigatório"));
+    }
+
+    @Test
+    void rejectsInvalidFields() throws Exception {
+        register("{\"name\":\"\",\"email\":\"invalido\",\"password\":\"123\"}")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.mensagem").value("DADOS_INVALIDOS"));
+
+        register("{\"ra\":\"9\",\"name\":\"Ana\",\"email\":\"a@teste.com\",\"password\":\"" + "é".repeat(40) + "\"}")
+                .andExpect(status().isBadRequest());
+    }
+
+    private ResultActions register(String body) throws Exception {
+        return mockMvc.perform(post("/users/gestores").contentType(MediaType.APPLICATION_JSON).content(body));
+    }
+}

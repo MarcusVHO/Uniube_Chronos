@@ -21,7 +21,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @ActiveProfiles("test")
 @Transactional
-class ProfessorQueryEndpointTest {
+class UserQueryEndpointTest {
 
     @Autowired
     private WebApplicationContext context;
@@ -42,49 +42,54 @@ class ProfessorQueryEndpointTest {
     }
 
     @Test
-    void listsOnlyProfessorsOrderedByName() throws Exception {
-        mockMvc.perform(get("/users/professores").param("name", "zzTESTE"))
+    void listsAllRolesOrderedByName() throws Exception {
+        mockMvc.perform(get("/users").param("name", "zzTESTE"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.totalElements").value(3))
                 .andExpect(jsonPath("$.size").value(20))
                 .andExpect(jsonPath("$.content[0].name").value("Zzteste Ana"))
                 .andExpect(jsonPath("$.content[1].name").value("Zzteste Bruno"))
+                .andExpect(jsonPath("$.content[2].name").value("Zzteste Carla"))
                 .andExpect(jsonPath("$.content[0].passwordHash").doesNotExist());
     }
 
     @Test
     void combinesFilters() throws Exception {
-        mockMvc.perform(get("/users/professores").param("ra", "qt-").param("status", "INATIVO"))
+        mockMvc.perform(get("/users").param("name", "zzteste").param("role", "DOCENTE"))
+                .andExpect(jsonPath("$.totalElements").value(2));
+        mockMvc.perform(get("/users").param("ra", "qt-").param("status", "INATIVO"))
                 .andExpect(jsonPath("$.totalElements").value(1))
                 .andExpect(jsonPath("$.content[0].ra").value("QT-2"));
-        mockMvc.perform(get("/users/professores").param("name", "zzteste%"))
+        mockMvc.perform(get("/users").param("name", "zzteste%"))
                 .andExpect(jsonPath("$.totalElements").value(0));
     }
 
     @Test
     void paginatesAndLimitsPageSize() throws Exception {
-        mockMvc.perform(get("/users/professores").param("name", "zzteste").param("page", "1").param("size", "1"))
-                .andExpect(jsonPath("$.totalPages").value(2))
+        mockMvc.perform(get("/users").param("name", "zzteste").param("page", "1").param("size", "1"))
+                .andExpect(jsonPath("$.totalPages").value(3))
                 .andExpect(jsonPath("$.content[0].name").value("Zzteste Bruno"));
-        mockMvc.perform(get("/users/professores").param("size", "1000"))
+        mockMvc.perform(get("/users").param("size", "1000"))
                 .andExpect(jsonPath("$.size").value(100));
     }
 
     @Test
-    void findsProfessorById() throws Exception {
-        mockMvc.perform(get("/users/professores/{id}", ana.getId()))
+    void findsAnyUserById() throws Exception {
+        mockMvc.perform(get("/users/{id}", ana.getId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.ra").value("QT-1"))
                 .andExpect(jsonPath("$.passwordHash").doesNotExist());
-        mockMvc.perform(get("/users/professores/{id}", student.getId()))
+        mockMvc.perform(get("/users/{id}", student.getId()))
+                .andExpect(jsonPath("$.role").value("ESTUDANTE"));
+        mockMvc.perform(get("/users/{id}", -1L))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.mensagem").value("USUARIO_NAO_ENCONTRADO"));
     }
 
     @Test
     void rejectsInvalidParameters() throws Exception {
-        mockMvc.perform(get("/users/professores").param("status", "X")).andExpect(status().isBadRequest());
-        mockMvc.perform(get("/users/professores/abc")).andExpect(status().isBadRequest());
+        mockMvc.perform(get("/users").param("status", "X")).andExpect(status().isBadRequest());
+        mockMvc.perform(get("/users/abc")).andExpect(status().isBadRequest());
     }
 
     private User save(String ra, String name, UserRole role, UserStatus status) {
