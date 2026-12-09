@@ -51,7 +51,7 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 ## 6. Qualidade e testes de software
 
 - [ ] Estratégia de testes definida — há uma meta de cobertura (`RNF-MANUT-002`), mas sem estratégia detalhada (unitário, integração, e2e)
-- [ ] Testes implementados — iniciados: teste de contexto e teste de persistência da entidade `User` (`UserTest`) e das consultas do `UserRepository` (`UserRepositoryTest`), além dos testes unitários do `UserMapper` e do `PasswordEncoder`; ainda sem testes de regras de negócio
+- [ ] Testes implementados — iniciados: teste de contexto e teste de persistência da entidade `User` (`UserTest`) e das consultas do `UserRepository` (`UserRepositoryTest`), além dos testes unitários do `UserMapper`, do `PasswordEncoder` e do tratamento de erros; ainda sem testes de regras de negócio
 - [ ] Resultados de testes demonstráveis — pendente
 
 ## 7. Demonstração do MVP

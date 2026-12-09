@@ -38,3 +38,4 @@
 
 - **DP-API-001** — A API deve ser documentada com OpenAPI, por meio do springdoc (Swagger UI).
 - **DP-API-002** — O Swagger UI e o `/v3/api-docs` devem estar disponíveis apenas no perfil `dev`.
+- **DP-API-003** — Todo erro da API deve responder no formato `{ "mensagem", "descricao", "status" }`: `mensagem` é o código do erro (ex: `DADOS_INVALIDOS`), `descricao` é o texto legível (ex: "Campos inválidos") e `status` é o código HTTP. O tratamento é centralizado no `GlobalExceptionHandler`, em `shared/exception/handler`.

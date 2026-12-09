@@ -1,0 +1,77 @@
+package com.marcus.chronos.shared.exception.handler;
+
+import com.marcus.chronos.shared.exception.response.ErrorResponse;
+import com.marcus.chronos.shared.exception.user.EmailJaCadastradoException;
+import com.marcus.chronos.shared.exception.user.RaJaCadastradoException;
+import com.marcus.chronos.shared.exception.user.UsuarioNaoEncontradoException;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+
+import java.util.stream.Collectors;
+
+@Slf4j
+@RestControllerAdvice
+public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
+
+    @ExceptionHandler(EmailJaCadastradoException.class)
+    public ResponseEntity<Object> handleEmail(EmailJaCadastradoException ex) {
+        return error(HttpStatus.CONFLICT, "EMAIL_JA_CADASTRADO", ex.getMessage());
+    }
+
+    @ExceptionHandler(RaJaCadastradoException.class)
+    public ResponseEntity<Object> handleRa(RaJaCadastradoException ex) {
+        return error(HttpStatus.CONFLICT, "RA_JA_CADASTRADO", ex.getMessage());
+    }
+
+    @ExceptionHandler(UsuarioNaoEncontradoException.class)
+    public ResponseEntity<Object> handleUsuario(UsuarioNaoEncontradoException ex) {
+        return error(HttpStatus.NOT_FOUND, "USUARIO_NAO_ENCONTRADO", ex.getMessage());
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Object> handleUnexpected(Exception ex) {
+        log.error("Erro inesperado", ex);
+        return error(HttpStatus.INTERNAL_SERVER_ERROR, "ERRO_INTERNO", "Erro interno no servidor");
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        String fields = ex.getBindingResult().getFieldErrors().stream()
+                .map(field -> field.getField() + " " + field.getDefaultMessage())
+                .sorted()
+                .collect(Collectors.joining("; "));
+        return error(status, "DADOS_INVALIDOS", "Campos inválidos: " + fields);
+    }
+
+    // Demais erros do próprio Spring MVC (JSON mal formado, rota inexistente, método não permitido...)
+    @Override
+    protected ResponseEntity<Object> handleExceptionInternal(
+            Exception ex, Object body, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        ErrorResponse response = switch (status.value()) {
+            case 400 -> new ErrorResponse("REQUISICAO_INVALIDA", "Requisição inválida", 400);
+            case 404 -> new ErrorResponse("RECURSO_NAO_ENCONTRADO", "Recurso não encontrado", 404);
+            case 405 -> new ErrorResponse("METODO_NAO_PERMITIDO", "Método não permitido", 405);
+            case 415 -> new ErrorResponse("TIPO_NAO_SUPORTADO", "Tipo de conteúdo não suportado", 415);
+            default -> status.is5xxServerError()
+                    ? new ErrorResponse("ERRO_INTERNO", "Erro interno no servidor", status.value())
+                    : new ErrorResponse("ERRO_NA_REQUISICAO", "Não foi possível processar a requisição", status.value());
+        };
+        if (status.is5xxServerError()) {
+            log.error("Erro ao processar a requisição", ex);
+        }
+        return new ResponseEntity<>(response, headers, status);
+    }
+
+    private ResponseEntity<Object> error(HttpStatusCode status, String mensagem, String descricao) {
+        return ResponseEntity.status(status).body(new ErrorResponse(mensagem, descricao, status.value()));
+    }
+}
