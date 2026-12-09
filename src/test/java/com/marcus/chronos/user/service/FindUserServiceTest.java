@@ -1,9 +1,6 @@
 package com.marcus.chronos.user.service;
 
 import com.marcus.chronos.shared.exception.user.UserNotFoundException;
-import com.marcus.chronos.user.entity.User;
-import com.marcus.chronos.user.enums.UserRole;
-import com.marcus.chronos.user.enums.UserStatus;
 import com.marcus.chronos.user.mapper.UserMapper;
 import com.marcus.chronos.user.repository.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -20,10 +17,9 @@ class FindUserServiceTest {
     private final FindUserService service = new FindUserService(repository, new UserMapper());
 
     @Test
-    void rejectsUserWithAnotherRole() {
-        User admin = new User("1", "Admin", "admin@teste.com", "hash", UserRole.ADMIN, UserStatus.ATIVO);
-        when(repository.findById(1L)).thenReturn(Optional.of(admin));
+    void rejectsUnknownUser() {
+        when(repository.findById(1L)).thenReturn(Optional.empty());
 
-        assertThrows(UserNotFoundException.class, () -> service.find(UserRole.DOCENTE, 1L));
+        assertThrows(UserNotFoundException.class, () -> service.find(1L));
     }
 }

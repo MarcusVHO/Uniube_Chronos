@@ -4,6 +4,7 @@ import com.marcus.chronos.shared.exception.response.ErrorResponse;
 import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.user.RaAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.user.UserNotFoundException;
+import com.marcus.chronos.shared.exception.user.InvalidUserStatusException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -34,6 +35,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(UserNotFoundException.class)
     public ResponseEntity<Object> handleUserNotFound(UserNotFoundException ex) {
         return error(HttpStatus.NOT_FOUND, "USUARIO_NAO_ENCONTRADO", ex.getMessage());
+    }
+
+    @ExceptionHandler(InvalidUserStatusException.class)
+    public ResponseEntity<Object> handleInvalidUserStatus(InvalidUserStatusException ex) {
+        return error(HttpStatus.CONFLICT, "SITUACAO_INVALIDA", ex.getMessage());
     }
 
     @ExceptionHandler(Exception.class)

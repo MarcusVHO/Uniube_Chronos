@@ -234,10 +234,10 @@ Como administrador, quero editar os dados cadastrais de um usuário
 para corrigir informações incorretas ou desatualizadas.
 
 ## Critérios de aceitação
-- [ ] Permitir alterar nome e e-mail
-- [ ] Validar que o novo e-mail não está em uso por outro usuário
-- [ ] Não permitir alterar o papel (role) por esta operação
-- [ ] Exibir mensagem de sucesso
+- [x] Permitir alterar nome e e-mail
+- [x] Validar que o novo e-mail não está em uso por outro usuário
+- [x] Não permitir alterar o papel (role) por esta operação
+- [x] Exibir mensagem de sucesso
 
 ## Prioridade
 Média
@@ -247,11 +247,11 @@ Média
 - Regras de negócio: RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** criar `UpdateUserRequest` (`name`, `email`)
-- [ ] **feat:** criar `UpdateUserService`
-- [ ] **feat:** criar endpoint `PUT /users/{id}`
-- [ ] **feat:** escrever testes cobrindo e-mail duplicado na edição
-- [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
+- [x] **feat:** criar `UpdateUserRequest` (`name`, `email`)
+- [x] **feat:** criar `UpdateUserService`
+- [x] **feat:** criar endpoint `PUT /users/{id}`
+- [x] **feat:** escrever testes cobrindo e-mail duplicado na edição
+- [x] **docs:** documentar o endpoint no Swagger/OpenAPI
 
 ---
 
@@ -262,10 +262,10 @@ Como administrador, quero inativar um usuário
 para revogar o acesso dele sem apagar seu histórico.
 
 ## Critérios de aceitação
-- [ ] Alterar status do usuário para `INATIVO`
+- [x] Alterar status do usuário para `INATIVO`
 - [ ] Usuário inativado não deve conseguir autenticar
-- [ ] Dados do usuário permanecem no banco
-- [ ] Exibir mensagem de sucesso
+- [x] Dados do usuário permanecem no banco
+- [x] Exibir mensagem de sucesso
 
 ## Prioridade
 Média
@@ -275,10 +275,10 @@ Média
 - Regras de negócio: RN-CAD-005, RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** criar `DeactivateUserService`
-- [ ] **feat:** criar endpoint `PATCH /users/{id}/inativar`
+- [x] **feat:** criar `DeactivateUserService`
+- [x] **feat:** criar endpoint `PATCH /users/{id}/inativar`
 - [ ] **feat:** escrever testes cobrindo a transição para `INATIVO` e o bloqueio de autenticação
-- [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
+- [x] **docs:** documentar o endpoint no Swagger/OpenAPI
 
 ---
 
@@ -289,8 +289,8 @@ Como administrador, quero reativar um usuário previamente inativado
 para restaurar o acesso dele ao sistema.
 
 ## Critérios de aceitação
-- [ ] Alterar status do usuário de `INATIVO` para `ATIVO`
-- [ ] Exibir mensagem de sucesso
+- [x] Alterar status do usuário de `INATIVO` para `ATIVO`
+- [x] Exibir mensagem de sucesso
 
 ## Prioridade
 Baixa
@@ -300,23 +300,23 @@ Baixa
 - Regras de negócio: RN-CAD-005 *(inversa — reativação não tem regra específica; aplicado por simetria)*, RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** criar `ReactivateUserService`
-- [ ] **feat:** criar endpoint `PATCH /users/{id}/reativar`
-- [ ] **feat:** escrever testes cobrindo a transição de `INATIVO` para `ATIVO`
-- [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
+- [x] **feat:** criar `ReactivateUserService`
+- [x] **feat:** criar endpoint `PATCH /users/{id}/reativar`
+- [x] **feat:** escrever testes cobrindo a transição de `INATIVO` para `ATIVO`
+- [x] **docs:** documentar o endpoint no Swagger/OpenAPI
 
 ---
 
-### Consultar professores
+### Consultar usuários
 
 ## User Story
-Como administrador, quero consultar os professores cadastrados
+Como administrador, quero consultar os usuários cadastrados
 para encontrar e conferir os dados de cada um.
 
 ## Critérios de aceitação
 - [x] Lista paginada e ordenada por nome (20 por página, máximo 100)
-- [x] Filtros opcionais e combináveis por nome, RA e situação
-- [x] Consulta de um professor por id, com erro 404 se não existir ou não for professor
+- [x] Filtros opcionais e combináveis por perfil, nome, RA e situação
+- [x] Consulta de um usuário por id, com erro 404 se não existir
 - [x] A senha nunca é exibida
 
 ## Prioridade
@@ -328,7 +328,7 @@ Alta
 
 ## Tasks
 - [x] **feat:** criar `ListUsersService` e `FindUserService`
-- [x] **feat:** criar endpoints `GET /users/professores` e `GET /users/professores/{id}`
+- [x] **feat:** criar endpoints `GET /users` e `GET /users/{id}`
 - [x] **feat:** escrever testes das consultas
 - [x] **docs:** documentar os endpoints no Swagger/OpenAPI
 

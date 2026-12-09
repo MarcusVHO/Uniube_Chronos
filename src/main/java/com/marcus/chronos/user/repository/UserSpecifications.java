@@ -17,11 +17,13 @@ public final class UserSpecifications {
     private UserSpecifications() {
     }
 
-    /** O perfil é obrigatório; os demais filtros são ignorados quando vazios. */
+    /** Todos os filtros são opcionais e ignorados quando vazios. */
     public static Specification<User> matching(UserRole role, String name, String ra, UserStatus status) {
         return (root, query, builder) -> {
             List<Predicate> predicates = new ArrayList<>();
-            predicates.add(builder.equal(root.get("role"), role));
+            if (role != null) {
+                predicates.add(builder.equal(root.get("role"), role));
+            }
             if (name != null && !name.isBlank()) {
                 predicates.add(builder.like(builder.lower(root.get("name")), contains(name), ESCAPE));
             }
