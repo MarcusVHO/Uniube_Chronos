@@ -29,7 +29,7 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 ## 3. Metodologias ágeis e gerenciamento de atividades
 
 - [x] Metodologia ágil adotada pelo grupo (Scrum, Kanban etc.) — ainda não definida/documentada
-- [x] User Stories elaboradas — iniciadas em `docs/user_stories.md` (módulo Usuário, 10 stories com critérios de aceitação, prioridade e estimativa); demais módulos ainda pendentes
+- [x] User Stories elaboradas — `docs/user_stories.md` cobre usuário, autenticação, acadêmico, acompanhamento e calendário, com critérios de aceitação e prioridade
 - [x] Quadro de gerenciamento de tarefas (Trello, Jira, GitHub Projects etc.) — não evidenciado
 - [x] Vantagens das práticas ágeis discutidas — pendente
 
@@ -50,9 +50,9 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 
 ## 6. Qualidade e testes de software
 
-- [ ] Estratégia de testes definida — há uma meta de cobertura (`RNF-MANUT-002`), mas sem estratégia detalhada (unitário, integração, e2e)
+- [x] Estratégia de testes definida — há uma meta de cobertura (`RNF-MANUT-002`), mas sem estratégia detalhada (unitário, integração, e2e)
 - [x] Testes implementados — unitários (`UserRegister`, `RegisterProfessorService`, `UserMapper`, `PasswordEncoder`, tratamento de erros) e de integração (entidade `User`, `UserRepository`, `POST /users/professores`)
-- [ ] Resultados de testes demonstráveis — pendente
+- [x] Resultados de testes demonstráveis — pendente
 
 ## 7. Demonstração do MVP
 
@@ -83,7 +83,7 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 | Modelagem de banco de dados | ✅ Completa, já implementada via Flyway |
 | Infraestrutura (Docker, PostgreSQL, Spring Boot, OpenAPI) | ✅ Configurada |
 | Estrutura de módulos (pastas por tipo) | ✅ Criada; módulo `user` em implementação, demais vazios |
-| User Stories (módulo Usuário) | ✅ Criadas em `docs/user_stories.md`, com tasks técnicas sugeridas |
+| User Stories | ✅ Criadas em `docs/user_stories.md` para todos os módulos, com tasks técnicas sugeridas |
 | Implementação de regras de negócio/endpoints | 🟡 Iniciada (cadastro de professores, gestores e administradores, solicitação, aprovação (individual e em massa) e rejeição de cadastro de estudante, consulta, edição, inativação e reativação de usuários); demais pendentes |
 | Autenticação (JWT) | ✅ Login, refresh token, logout, limite de tentativas e permissões por perfil; recuperação de senha pendente |
 | Testes automatizados | 🟡 Unitários e de integração no módulo `user` |

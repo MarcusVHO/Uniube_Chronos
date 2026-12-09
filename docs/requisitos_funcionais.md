@@ -26,6 +26,7 @@
 - **RF-CAD-015** — O sistema deve permitir que mais de um professor seja associado a uma mesma turma/disciplina.
 - **RF-CAD-016** — O sistema deve permitir que o estudante cancele/remova o acompanhamento de uma disciplina.
 - **RF-CAD-017** — O sistema deve permitir que professores cadastrem estudantes em massa em suas disciplinas/turmas, por meio de uma lista de RA (Registro Acadêmico), sem necessidade de aprovação por parte do estudante.
+- **RF-CAD-018** — O sistema deve permitir que administradores cadastrem cidades e campi.
 
 ## Consulta (CON)
 

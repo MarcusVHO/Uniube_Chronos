@@ -343,3 +343,405 @@ Alta
 - [x] **infra:** revisar variáveis de ambiente (`.env.example`) caso a lib de segurança escolhida precise de novas configurações (ex: segredo de hash, política de senha)
 - [x] **docs:** gestores de curso podem consultar usuários (`RF-CON`)
 - [x] **docs:** um administrador não pode inativar a própria conta (`RN-ACS-006`)
+
+---
+
+## Módulo: Autenticação
+
+### Autenticar no sistema
+
+## User Story
+Como usuário, quero entrar e sair do sistema com meu RA e senha
+para acessar com segurança as funções do meu perfil.
+
+## Critérios de aceitação
+- [x] Login com RA e senha, retornando token de acesso e refresh token
+- [x] Apenas usuários `ATIVO` conseguem autenticar
+- [x] Refresh token trocado a cada uso
+- [x] Logout encerra a sessão
+- [x] RA bloqueado por 15 minutos após 5 tentativas seguidas sem sucesso
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-AUTH-001, RF-AUTH-002, RF-AUTH-004, RNF-SEG-005
+- Regras de negócio: RN-CAD-005, RN-CAD-006, RN-ACS-001
+
+## Tasks
+- [x] **feat:** login, refresh e logout
+- [x] **feat:** limite de tentativas
+- [x] **infra:** permissões por perfil
+
+---
+
+### Recuperar e redefinir senha
+
+## User Story
+Como usuário, quero redefinir minha senha quando a esquecer
+para recuperar o acesso ao sistema.
+
+## Critérios de aceitação
+- [ ] Solicitação por RA, com envio do link ao e-mail cadastrado
+- [ ] A resposta não revela se o RA existe
+- [ ] Token de uso único e com validade
+- [ ] Redefinir a senha encerra todas as sessões do usuário
+
+## Prioridade
+Baixa
+
+## Rastreabilidade
+- Requisitos: RF-AUTH-003
+- Regras de negócio: RN-CAD-006
+
+## Tasks
+- [ ] **infra:** envio de e-mail
+- [ ] **build:** migration do token de redefinição
+- [ ] **feat:** solicitar e redefinir senha
+
+---
+
+## Módulo: Usuário (pendências)
+
+### Reenviar cadastro rejeitado
+
+## User Story
+Como estudante com cadastro rejeitado, quero reenviar minha solicitação corrigida
+para ter outra chance de acessar o sistema.
+
+## Critérios de aceitação
+- [ ] A solicitação com o RA e o e-mail de um cadastro `REJEITADO` é aceita
+- [ ] O cadastro volta a `PENDENTE`, com os dados atualizados e sem a justificativa anterior
+- [ ] Cadastros em outra situação continuam recusando RA repetido
+
+## Prioridade
+Média
+
+## Rastreabilidade
+- Requisitos: RF-CAD-003
+- Regras de negócio: RN-APR-001
+
+## Tasks
+- [ ] **feat:** reabrir cadastro rejeitado na solicitação
+
+---
+
+## Módulo: Acadêmico
+
+### Cadastrar cidades e campus
+
+## User Story
+Como administrador, quero cadastrar cidades e campi
+para organizar onde as disciplinas são ofertadas.
+
+## Critérios de aceitação
+- [ ] Cidade com nome e UF obrigatórios, sem repetição
+- [ ] Campus vinculado a uma cidade, com nome único nela
+- [ ] Listar cidades e campi
+- [ ] Apenas administrador cadastra
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-CAD-006, RF-CAD-018
+- Regras de negócio: RN-CAD-003, RN-ACS-001
+
+## Tasks
+- [ ] **feat:** cadastrar e listar cidades
+- [ ] **feat:** cadastrar e listar campi
+
+---
+
+### Cadastrar disciplinas
+
+## User Story
+Como administrador, quero cadastrar disciplinas teóricas e práticas em cada campus
+para montar a oferta acadêmica.
+
+## Critérios de aceitação
+- [ ] Matéria ("disciplina mãe") com nome e código único
+- [ ] Disciplina vinculada a uma matéria e a um campus, do tipo teórica ou prática
+- [ ] Não repetir matéria, campus e tipo
+- [ ] Listar disciplinas por campus
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-CAD-004, RF-CAD-006, RF-CAD-007
+- Regras de negócio: RN-CAD-003, RN-VIN-002, RN-ACS-001
+
+## Tasks
+- [ ] **feat:** cadastrar matérias
+- [ ] **feat:** cadastrar e listar disciplinas
+
+---
+
+### Cadastrar turmas
+
+## User Story
+Como administrador, quero cadastrar turmas das disciplinas
+para organizar os estudantes por período e turno.
+
+## Critérios de aceitação
+- [ ] Turma vinculada a uma disciplina, com código, período e turno obrigatórios
+- [ ] Não repetir código e período na mesma disciplina
+- [ ] Campus e cidade herdados da disciplina
+- [ ] Listar turmas por disciplina e campus
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-CAD-005, RF-CAD-006
+- Regras de negócio: RN-CAD-003, RN-ACS-001
+
+## Tasks
+- [ ] **feat:** cadastrar e listar turmas
+
+---
+
+### Vincular professores a disciplinas e turmas
+
+## User Story
+Como administrador, quero vincular professores às disciplinas e delegar turmas a eles
+para definir quem é responsável por cada turma.
+
+## Critérios de aceitação
+- [ ] Apenas usuário `DOCENTE` e `ATIVO` pode ser vinculado
+- [ ] Turma só pode ser delegada a professor já vinculado à disciplina dela
+- [ ] Permitir mais de um professor na mesma disciplina ou turma
+- [ ] Teórica e prática da mesma matéria podem ter professores diferentes
+- [ ] Não repetir o mesmo vínculo
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-CAD-008, RF-CAD-009, RF-CAD-010, RF-CAD-015
+- Regras de negócio: RN-VIN-002, RN-VIN-003, RN-ACS-001
+
+## Tasks
+- [ ] **feat:** vincular professor à disciplina
+- [ ] **feat:** delegar turma ao professor
+
+---
+
+## Módulo: Acompanhamento (`enrollment`)
+
+### Solicitar e cancelar acompanhamento de turma
+
+## User Story
+Como estudante, quero solicitar e cancelar o acompanhamento de turmas
+para ver no calendário apenas as aulas que curso.
+
+## Critérios de aceitação
+- [ ] Solicitação criada como `PENDING`, com origem `REQUEST`
+- [ ] Permitir turmas de campi e cidades diferentes
+- [ ] Não permitir solicitação repetida; rejeitada ou cancelada pode ser reenviada
+- [ ] Estudante cancela apenas o próprio acompanhamento
+- [ ] Estudante consulta a situação das suas solicitações
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-CAD-011, RF-CAD-016
+- Regras de negócio: RN-CAL-004, RN-APR-001, RN-ACS-001
+
+## Tasks
+- [ ] **feat:** solicitar e listar acompanhamentos
+- [ ] **feat:** cancelar acompanhamento
+
+---
+
+### Aprovar ou rejeitar acompanhamento
+
+## User Story
+Como professor, quero aprovar ou rejeitar as solicitações das minhas turmas
+para garantir que só estudantes da turma tenham acesso.
+
+## Critérios de aceitação
+- [ ] Listar as solicitações `PENDING` das turmas do professor
+- [ ] Apenas professor delegado à turma aprova ou rejeita
+- [ ] Registrar quem respondeu e quando
+- [ ] Justificativa obrigatória na rejeição
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-APR-002, RF-APR-004
+- Regras de negócio: RN-VIN-004, RN-APR-001, RN-APR-002
+
+## Tasks
+- [ ] **feat:** listar solicitações pendentes
+- [ ] **feat:** aprovar e rejeitar
+
+---
+
+### Matricular estudantes em massa (por RA)
+
+## User Story
+Como professor, quero adicionar vários estudantes à minha turma por uma lista de RA
+para não aprovar um por um.
+
+## Critérios de aceitação
+- [ ] Apenas professor delegado à turma
+- [ ] Acompanhamento criado como `APPROVED`, com origem `BULK_IMPORT`
+- [ ] RA sem conta ou de usuário que não é estudante `ATIVO` é informado como não encontrado
+- [ ] Retornar resumo de adicionados, não encontrados e já matriculados
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-CAD-017
+- Regras de negócio: RN-CAD-004, RN-VIN-004
+
+## Tasks
+- [ ] **feat:** matrícula em massa com resumo
+
+---
+
+## Módulo: Calendário
+
+### Agendar eventos da turma
+
+## User Story
+Como professor, quero agendar provas, trabalhos, apresentações, reposições e ausências
+para que os estudantes se programem.
+
+## Critérios de aceitação
+- [ ] Tipo, título, turma e data de início obrigatórios; fim não pode ser anterior ao início
+- [ ] Apenas professor delegado à turma
+- [ ] Não aceitar data retroativa, exceto em ausência do professor
+- [ ] Registrar a criação no histórico
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-CAL-001 a RF-CAL-005, RF-CAL-015
+- Regras de negócio: RN-VIN-001, RN-CAL-001, RN-CAL-005
+
+## Tasks
+- [ ] **feat:** criar evento da turma com histórico
+
+---
+
+### Editar ou cancelar evento da turma
+
+## User Story
+Como professor, quero editar ou cancelar um evento que criei
+para manter o calendário correto.
+
+## Critérios de aceitação
+- [ ] Apenas o autor do evento, ainda delegado à turma
+- [ ] Cancelamento preenche `canceledAt`, sem excluir o registro
+- [ ] Toda alteração gera registro no histórico
+
+## Prioridade
+Média
+
+## Rastreabilidade
+- Requisitos: RF-CAL-011, RF-CAL-015
+- Regras de negócio: RN-CAL-001, RN-CAL-005
+
+## Tasks
+- [ ] **feat:** editar e cancelar evento
+
+---
+
+### Cadastrar eventos do campus ou da cidade
+
+## User Story
+Como gestor de curso, quero cadastrar feriados, eventos, palestras e dias sem aula
+para avisar todas as turmas afetadas.
+
+## Critérios de aceitação
+- [ ] Abrangência por campus ou cidade obrigatória
+- [ ] Não aceitar data retroativa
+- [ ] Apenas gestor de curso
+- [ ] Registrar a criação no histórico
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-CAL-006 a RF-CAL-009, RF-CAL-015
+- Regras de negócio: RN-CAL-002, RN-CAL-005, RN-ACS-001
+
+## Tasks
+- [ ] **feat:** criar evento do campus ou cidade
+
+---
+
+### Consultar o calendário didático
+
+## User Story
+Como estudante, quero ver o calendário das minhas turmas
+para acompanhar provas, trabalhos e dias sem aula.
+
+## Critérios de aceitação
+- [ ] Eventos das turmas com acompanhamento `APPROVED`
+- [ ] Eventos dos campi e cidades dessas turmas
+- [ ] Filtro por turma e período de datas
+- [ ] Eventos cancelados aparecem identificados
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-CAL-010, RF-CAL-013
+- Regras de negócio: RN-CAL-003, RN-CAL-004, RN-APR-002
+
+## Tasks
+- [ ] **feat:** calendário do estudante com filtros
+
+---
+
+### Consultar o calendário consolidado
+
+## User Story
+Como gestor de curso, quero ver os eventos de todas as turmas de um campus
+para identificar conflitos e planejar o período.
+
+## Critérios de aceitação
+- [ ] Filtro por campus e período de datas (o modelo não tem "curso")
+- [ ] Incluir eventos das turmas, do campus e da cidade
+- [ ] Apenas gestor de curso
+
+## Prioridade
+Média
+
+## Rastreabilidade
+- Requisitos: RF-CAL-016
+- Regras de negócio: RN-ACS-001
+
+## Tasks
+- [ ] **feat:** calendário consolidado por campus
+
+---
+
+### Notificar estudantes sobre eventos (pós-MVP)
+
+## User Story
+Como estudante, quero ser avisado quando um evento for criado, alterado ou cancelado
+para não perder mudanças.
+
+## Critérios de aceitação
+- [ ] Notificar apenas os estudantes afetados pelo evento
+- [ ] Falha no envio não impede o cadastro do evento
+
+## Prioridade
+Baixa
+
+## Rastreabilidade
+- Requisitos: RF-CAL-012
+- Regras de negócio: RN-APR-002
+
+## Tasks
+- [ ] **infra:** conector de notificação
+- [ ] **feat:** notificar estudantes afetados
