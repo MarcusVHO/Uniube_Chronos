@@ -24,6 +24,7 @@ erDiagram
     ACADEMIC_EVENT ||--o{ ACADEMIC_EVENT_HISTORY : registra
     USER ||--o{ ACADEMIC_EVENT_HISTORY : realiza
     USER ||--o{ USER : aprova_cadastro
+    USER ||--o{ AUTH_SESSION : abre
 ```
 
 ## Dicionário de dados
@@ -167,12 +168,31 @@ erDiagram
 | occurred_at | TIMESTAMP | NOT NULL |
 | details | TEXT | NULLABLE — snapshot/descrição da alteração |
 
+### AUTH_SESSION *(sessão de login)*
+
+| Campo | Tipo | Restrições |
+|---|---|---|
+| id | UUID | PK |
+| user_id | BIGINT | FK → `users.id`, NOT NULL |
+| token_hash | VARCHAR(64) | NOT NULL — SHA-256 do refresh token atual |
+| created_at | TIMESTAMP | NOT NULL |
+| expires_at | TIMESTAMP | NOT NULL |
+| revoked_at | TIMESTAMP | NULLABLE |
+
+### LOGIN_ATTEMPT *(tentativas de login)*
+
+| Campo | Tipo | Restrições |
+|---|---|---|
+| ra | VARCHAR(20) | PK — sem FK, pois RAs inexistentes também são contados |
+| failed_count | INTEGER | NOT NULL |
+| locked_until | TIMESTAMP | NULLABLE |
+
 ## Observações e pontos em aberto
 
 - O SGBD é o PostgreSQL (`DP-BD-001`). O esquema é criado pela migration `V1__create_initial_schema.sql`.
 - Os campos de enum têm `CHECK` no banco; um novo valor exige nova migration.
 - As chaves estrangeiras são indexadas.
 - Em aberto: como tratar, no cadastro em massa, um RA que ainda não tem conta (`email` e `password_hash` são obrigatórios).
-- Em aberto: como criar o primeiro administrador (`RN-CAD-001`).
+- O primeiro administrador é criado na inicialização, a partir das variáveis `ADMIN_*` (`RN-CAD-001`).
 - `DISCIPLINE.campus_id` torna a disciplina já escopada por campus/cidade (via `CAMPUS.city_id`); `SCHOOL_CLASS` herda esse escopo por meio de `DISCIPLINE`, evitando duplicar a referência de campus/cidade na turma.
 - O sistema não rastreia "período do curso" do aluno (ex: 3º período) em nenhuma entidade. A composição de uma turma não é restrita por período — ela reflete apenas a matrícula real registrada em `CLASS_ENROLLMENT`, contemplando naturalmente casos de dependência, adiantamento e disciplinas eletivas sem necessidade de regra adicional.

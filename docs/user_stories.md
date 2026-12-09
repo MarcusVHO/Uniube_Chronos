@@ -151,7 +151,7 @@ para liberar o acesso dele ao sistema.
 ## Critérios de aceitação
 - [x] Listar apenas usuários com status `PENDENTE`
 - [x] Alterar status do usuário para `ATIVO`
-- [ ] Registrar quem aprovou e quando
+- [x] Registrar quem aprovou e quando
 - [x] Exibir mensagem de sucesso
 
 ## Prioridade
@@ -179,7 +179,7 @@ para impedir o acesso de cadastros inválidos ou duplicados.
 ## Critérios de aceitação
 - [x] Justificativa obrigatória ao rejeitar
 - [x] Alterar status do usuário para `REJEITADO`
-- [ ] Usuário rejeitado não deve conseguir autenticar
+- [x] Usuário rejeitado não deve conseguir autenticar
 - [x] Exibir mensagem de sucesso
 
 ## Prioridade
@@ -238,7 +238,7 @@ para corrigir informações incorretas ou desatualizadas.
 - [x] Validar que o novo e-mail não está em uso por outro usuário
 - [x] Não permitir alterar o papel (role) por esta operação
 - [x] Exibir mensagem de sucesso
-- [ ] Apenas administrador pode editar
+- [x] Apenas administrador pode editar
 
 ## Prioridade
 Média
@@ -264,10 +264,10 @@ para revogar o acesso dele sem apagar seu histórico.
 
 ## Critérios de aceitação
 - [x] Alterar status do usuário para `INATIVO`
-- [ ] Usuário inativado não deve conseguir autenticar
+- [x] Usuário inativado não deve conseguir autenticar
 - [x] Dados do usuário permanecem no banco
 - [x] Exibir mensagem de sucesso
-- [ ] Administrador pode inativar qualquer usuário; gestor de curso, apenas professor ou estudante
+- [x] Administrador pode inativar qualquer usuário; gestor de curso, apenas professor ou estudante
 
 ## Prioridade
 Média
@@ -279,7 +279,7 @@ Média
 ## Tasks
 - [x] **feat:** criar `DeactivateUserService`
 - [x] **feat:** criar endpoint `PATCH /users/{id}/inativar`
-- [ ] **feat:** escrever testes cobrindo a transição para `INATIVO` e o bloqueio de autenticação
+- [x] **feat:** escrever testes cobrindo a transição para `INATIVO` e o bloqueio de autenticação
 - [x] **docs:** documentar o endpoint no Swagger/OpenAPI
 
 ---
@@ -293,7 +293,7 @@ para restaurar o acesso dele ao sistema.
 ## Critérios de aceitação
 - [x] Alterar status do usuário de `INATIVO` para `ATIVO`
 - [x] Exibir mensagem de sucesso
-- [ ] Administrador pode reativar qualquer usuário; gestor de curso, apenas professor ou estudante
+- [x] Administrador pode reativar qualquer usuário; gestor de curso, apenas professor ou estudante
 
 ## Prioridade
 Baixa
@@ -327,7 +327,7 @@ Alta
 
 ## Rastreabilidade
 - Requisitos: RF-CON-001, RF-CON-002, RF-CON-003
-- Regras de negócio: RN-ACS-001 *(pendente até existir autenticação)*
+- Regras de negócio: RN-ACS-001
 
 ## Tasks
 - [x] **feat:** criar `ListUsersService` e `FindUserService`
@@ -339,7 +339,7 @@ Alta
 
 ## Pendências transversais (não pertencem a uma story específica)
 
-- [ ] **infra:** proteger todos os endpoints de `user` com autenticação/autorização por papel assim que o módulo `auth` existir
-- [ ] **infra:** revisar variáveis de ambiente (`.env.example`) caso a lib de segurança escolhida precise de novas configurações (ex: segredo de hash, política de senha)
-- [ ] **docs:** definir se gestores de curso podem consultar usuários (hoje `RF-CON` cita apenas administradores)
-- [ ] **docs:** definir se um administrador pode inativar a própria conta
+- [x] **infra:** proteger todos os endpoints de `user` com autenticação/autorização por papel assim que o módulo `auth` existir
+- [x] **infra:** revisar variáveis de ambiente (`.env.example`) caso a lib de segurança escolhida precise de novas configurações (ex: segredo de hash, política de senha)
+- [x] **docs:** gestores de curso podem consultar usuários (`RF-CON`)
+- [x] **docs:** um administrador não pode inativar a própria conta (`RN-ACS-006`)

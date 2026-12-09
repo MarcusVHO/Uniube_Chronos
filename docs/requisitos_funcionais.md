@@ -29,9 +29,9 @@
 
 ## Consulta (CON)
 
-- **RF-CON-001** — O sistema deve permitir que administradores listem os usuários por perfil (professores, gestores, administradores e estudantes), com paginação.
-- **RF-CON-002** — O sistema deve permitir que administradores filtrem a listagem de usuários por nome, RA e situação do cadastro.
-- **RF-CON-003** — O sistema deve permitir que administradores consultem os dados de um usuário específico, sem exibir a senha.
+- **RF-CON-001** — O sistema deve permitir que administradores e gestores de curso listem os usuários por perfil (professores, gestores, administradores e estudantes), com paginação.
+- **RF-CON-002** — O sistema deve permitir que administradores e gestores de curso filtrem a listagem de usuários por nome, RA e situação do cadastro.
+- **RF-CON-003** — O sistema deve permitir que administradores e gestores de curso consultem os dados de um usuário específico, sem exibir a senha.
 
 ## Aprovação (APR)
 

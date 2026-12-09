@@ -8,7 +8,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import com.marcus.chronos.user.dto.request.RegisterUserRequest;
 import com.marcus.chronos.user.dto.response.UserResponse;
-import com.marcus.chronos.user.service.RegisterProfessorService;
+import com.marcus.chronos.user.service.registration.RegisterProfessorService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -27,7 +27,7 @@ public class ProfessorController {
     private final RegisterProfessorService registerProfessorService;
 
     @Operation(summary = "Cadastrar professor",
-            description = "Cria um usuário DOCENTE com status ATIVO. Ainda não exige autenticação.")
+            description = "Cria um usuário DOCENTE com status ATIVO. Apenas administrador.")
     @ApiResponse(responseCode = "201", description = "Professor cadastrado",
             content = @Content(schema = @Schema(implementation = UserResponse.class)))
     @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",

@@ -3,7 +3,7 @@ package com.marcus.chronos.user.controller;
 import com.marcus.chronos.shared.exception.response.ErrorResponse;
 import com.marcus.chronos.user.dto.request.RegisterUserRequest;
 import com.marcus.chronos.user.dto.response.UserResponse;
-import com.marcus.chronos.user.service.RegisterAdminService;
+import com.marcus.chronos.user.service.registration.RegisterAdminService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -27,7 +27,7 @@ public class AdminController {
     private final RegisterAdminService registerAdminService;
 
     @Operation(summary = "Cadastrar administrador",
-            description = "Cria um usuário ADMIN com status ATIVO. Ainda não exige autenticação.")
+            description = "Cria um usuário ADMIN com status ATIVO. Apenas administrador.")
     @ApiResponse(responseCode = "201", description = "Administrador cadastrado",
             content = @Content(schema = @Schema(implementation = UserResponse.class)))
     @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",

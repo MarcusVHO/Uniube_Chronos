@@ -63,7 +63,7 @@ O **Chronos** resolve esse problema oferecendo um calendário didático onde **p
 | Validação | Spring Validation |
 | Boilerplate | Lombok |
 | Build | Maven (`mvnw`) |
-| Autenticação | Tokens (JWT) — *planejado* |
+| Autenticação | Tokens (JWT) com Spring Security |
 | Mobile | Aplicação mobile nativa/híbrida — *planejado* |
 
 O projeto segue uma arquitetura em camadas por domínio (`controller` → `service` → `repository` → `entity`), facilitando a evolução incremental de novos módulos além do módulo de usuários.
@@ -102,7 +102,7 @@ O levantamento de requisitos do projeto está versionado em [`docs/`](./docs):
 
 - [x] Levantamento de requisitos funcionais, não funcionais e regras de negócio
 - [x] Módulo de usuários (cadastro, enums de papéis)
-- [ ] Autenticação e autorização via token (JWT)
+- [x] Autenticação e autorização via token (JWT)
 - [ ] Módulo de disciplinas, turmas, campus e cidade
 - [ ] Módulo de calendário e eventos acadêmicos
 - [ ] Fluxos de aprovação (cadastro de estudante e acompanhamento de disciplina)

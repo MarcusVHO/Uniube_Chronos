@@ -4,10 +4,10 @@ import com.marcus.chronos.shared.exception.response.ErrorResponse;
 import com.marcus.chronos.user.dto.request.RejectUserRequest;
 import com.marcus.chronos.user.dto.request.UpdateUserRequest;
 import com.marcus.chronos.user.dto.response.UserResponse;
-import com.marcus.chronos.user.service.DeactivateUserService;
-import com.marcus.chronos.user.service.ReactivateUserService;
-import com.marcus.chronos.user.service.RejectUserRegistrationService;
-import com.marcus.chronos.user.service.UpdateUserService;
+import com.marcus.chronos.user.service.status.DeactivateUserService;
+import com.marcus.chronos.user.service.status.ReactivateUserService;
+import com.marcus.chronos.user.service.approval.RejectUserRegistrationService;
+import com.marcus.chronos.user.service.profile.UpdateUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -18,9 +18,9 @@ import lombok.RequiredArgsConstructor;
 import com.marcus.chronos.shared.response.PageResponse;
 import com.marcus.chronos.user.enums.UserRole;
 import com.marcus.chronos.user.enums.UserStatus;
-import com.marcus.chronos.user.service.ApproveUserRegistrationService;
-import com.marcus.chronos.user.service.FindUserService;
-import com.marcus.chronos.user.service.ListUsersService;
+import com.marcus.chronos.user.service.approval.ApproveUserRegistrationService;
+import com.marcus.chronos.user.service.profile.FindUserService;
+import com.marcus.chronos.user.service.profile.ListUsersService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -45,7 +45,7 @@ public class UserController {
     private final RejectUserRegistrationService rejectUserRegistrationService;
 
     @Operation(summary = "Listar usuários",
-            description = "Lista paginada e ordenada por nome. Ainda não exige autenticação.")
+            description = "Lista paginada e ordenada por nome. Administrador ou gestor.")
     @ApiResponse(responseCode = "200", description = "Página de usuários", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -62,7 +62,7 @@ public class UserController {
         return listUsersService.list(role, name, ra, status, page, size);
     }
 
-    @Operation(summary = "Consultar usuário", description = "Ainda não exige autenticação.")
+    @Operation(summary = "Consultar usuário", description = "Administrador ou gestor.")
     @ApiResponse(responseCode = "200", description = "Usuário encontrado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -75,7 +75,7 @@ public class UserController {
         return findUserService.find(id);
     }
 
-    @Operation(summary = "Editar usuário", description = "Ainda não exige autenticação.")
+    @Operation(summary = "Editar usuário", description = "Apenas administrador.")
     @ApiResponse(responseCode = "200", description = "Usuário atualizado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -90,7 +90,7 @@ public class UserController {
         return updateUserService.update(id, request);
     }
 
-    @Operation(summary = "Inativar usuário", description = "Ainda não exige autenticação.")
+    @Operation(summary = "Inativar usuário", description = "Administrador (menos a si mesmo) ou gestor (professor e estudante).")
     @ApiResponse(responseCode = "200", description = "Usuário inativado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -105,7 +105,7 @@ public class UserController {
         return deactivateUserService.deactivate(id);
     }
 
-    @Operation(summary = "Reativar usuário", description = "Ainda não exige autenticação.")
+    @Operation(summary = "Reativar usuário", description = "Administrador ou gestor (professor e estudante).")
     @ApiResponse(responseCode = "200", description = "Usuário reativado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -121,7 +121,7 @@ public class UserController {
     }
 
     @Operation(summary = "Aprovar cadastro de estudante",
-            description = "Ainda não exige autenticação; quem aprovou só será gravado com o login.")
+            description = "Apenas administrador. Grava quem aprovou.")
     @ApiResponse(responseCode = "200", description = "Cadastro aprovado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -136,7 +136,7 @@ public class UserController {
         return approveUserRegistrationService.approve(id);
     }
 
-    @Operation(summary = "Rejeitar cadastro de estudante", description = "Ainda não exige autenticação.")
+    @Operation(summary = "Rejeitar cadastro de estudante", description = "Apenas administrador.")
     @ApiResponse(responseCode = "200", description = "Cadastro rejeitado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))

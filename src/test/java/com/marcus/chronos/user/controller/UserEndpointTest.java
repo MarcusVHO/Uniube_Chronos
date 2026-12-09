@@ -1,9 +1,11 @@
 package com.marcus.chronos.user.controller;
 
+import com.marcus.chronos.auth.service.SessionService;
 import com.marcus.chronos.user.entity.User;
 import com.marcus.chronos.user.enums.UserRole;
 import com.marcus.chronos.user.enums.UserStatus;
 import com.marcus.chronos.user.repository.UserRepository;
+import jakarta.servlet.Filter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -33,12 +36,21 @@ class UserEndpointTest {
     @Autowired
     private UserRepository repository;
 
+    @Autowired
+    private SessionService sessionService;
+
     private MockMvc mockMvc;
+    private User admin;
     private User manager;
 
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
+        admin = repository.save(new User("UE-0", "Admin", "admin.edicao@teste.com", "hash",
+                UserRole.ADMIN, UserStatus.ATIVO));
+        mockMvc = MockMvcBuilders.webAppContextSetup(context)
+                .addFilters(context.getBean("springSecurityFilterChain", Filter.class))
+                .defaultRequest(get("/").header("Authorization", "Bearer " + sessionService.open(admin.getId()).token()))
+                .build();
         manager = save("UE-1", "gestor.edicao@teste.com");
         save("UE-2", "outro.edicao@teste.com");
     }
@@ -86,7 +98,7 @@ class UserEndpointTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("ATIVO"))
                 .andExpect(jsonPath("$.approvedAt").isNotEmpty())
-                .andExpect(jsonPath("$.approvedById").isEmpty());
+                .andExpect(jsonPath("$.approvedById").value(admin.getId()));
         mockMvc.perform(patch("/users/{id}/aprovar", student.getId()))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.mensagem").value("SITUACAO_INVALIDA"));
@@ -116,6 +128,13 @@ class UserEndpointTest {
 
     private ResultActions reject(Long id, String body) throws Exception {
         return mockMvc.perform(patch("/users/{id}/rejeitar", id).contentType(MediaType.APPLICATION_JSON).content(body));
+    }
+
+    @Test
+    void adminCannotDeactivateOwnAccount() throws Exception {
+        mockMvc.perform(patch("/users/{id}/inativar", admin.getId()))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.mensagem").value("ACESSO_NEGADO"));
     }
 
     @Test
