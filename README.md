@@ -60,10 +60,6 @@ O **Chronos** resolve esse problema oferecendo um calendário didático onde **p
 | Linguagem | Java 21 |
 | Framework | Spring Boot 4.1.2 |
 | Persistência | Spring Data JPA |
-| Banco de dados | PostgreSQL |
-| Migrations | Flyway |
-| Log | SLF4J + Logback |
-| Documentação da API | OpenAPI / Swagger UI (springdoc) |
 | Validação | Spring Validation |
 | Boilerplate | Lombok |
 | Build | Maven (`mvnw`) |
@@ -77,39 +73,16 @@ O projeto segue uma arquitetura em camadas por domínio (`controller` → `servi
 ```
 src/main/java/com/marcus/chronos/
  ├─ ChronosApplication.java
- ├─ config/              # Configurações da aplicação
- ├─ shared/exception/    # Tratamento de erros comum
- ├─ user/                # Usuários e aprovação de cadastro
- ├─ auth/                # Autenticação e tokens (controller, service, dto)
- ├─ academic/            # Cidade, campus, disciplina, turma e vínculos
- ├─ enrollment/          # Acompanhamento de turmas
- └─ calendar/            # Eventos acadêmicos e histórico
-
-Cada módulo de domínio:
-    ├─ controller/       # Endpoints REST
+ └─ user/
+    ├─ controller/      # Endpoints REST
     ├─ dto/
-    │  ├─ request/       # Objetos de entrada
-    │  └─ response/      # Objetos de saída
+    │  ├─ request/       # Objetos de entrada das requisições
+    │  └─ response/
     ├─ entity/           # Entidades JPA
-    ├─ enums/            # Enumerações
-    ├─ mapper/           # Conversão entre entidades e DTOs
+    ├─ enums/            # Enumerações (ex: papéis de usuário)
     ├─ repository/       # Interfaces Spring Data JPA
     └─ service/          # Regras de negócio
 ```
-
-## 🚀 Como executar
-
-Pré-requisitos: Java 21, Maven e Docker.
-
-```bash
-cp .env.example .env              # defina DB_PASSWORD (apenas na primeira vez)
-docker compose up -d --wait       # PostgreSQL na porta 5433
-mvn spring-boot:run
-```
-
-Os perfis `dev` e `test` leem o `.env` da raiz do projeto. Em produção, use variáveis de ambiente.
-
-Swagger UI (perfil `dev`): http://localhost:8080/swagger-ui.html
 
 ## 📚 Documentação
 
@@ -121,6 +94,9 @@ O levantamento de requisitos do projeto está versionado em [`docs/`](./docs):
 | [`requisitos_nao_funcionais.md`](./docs/requisitos_nao_funcionais.md) | Atributos de qualidade (segurança, desempenho, usabilidade...) | `RNF-GRUPO-NNN` |
 | [`regras_de_negocio.md`](./docs/regras_de_negocio.md) | Restrições e políticas de negócio | `RN-GRUPO-NNN` |
 | [`decisoes_de_projeto.md`](./docs/decisoes_de_projeto.md) | Decisões de arquitetura, estrutura e padrões do código | `DP-GRUPO-NNN` |
+| [`modelagem_banco_dados.md`](./docs/modelagem_banco_dados.md) | Modelo relacional: entidades, atributos e relacionamentos | Diagrama ER + dicionário de dados |
+| [`user_stories.md`](./docs/user_stories.md) | User stories e tarefas técnicas por módulo | Nome descritivo (rastreado via RF/RN) |
+| [`checklist_trabalho_final.md`](./docs/checklist_trabalho_final.md) | Checklist de entrega do trabalho final da disciplina | — |
 
 ## 🗺️ Roadmap
 

@@ -21,15 +21,15 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 ## 2. Trabalho em equipe e versionamento de código
 
 - [x] Repositório criado no GitHub — [MarcusVHO/Uniube_Chronos](https://github.com/MarcusVHO/Uniube_Chronos)
-- [x] Uso de branches (`develope`, `docs`, `feature/*`, `infra/*`) — evidenciado no histórico do Git
-- [x] Divisão de responsabilidades entre os integrantes — **não encontrada documentação** disso no repositório
-- [x] Fluxo de *Pull Requests* demonstrável — PRs #12, #18, #21, #23 e #24 mesclados no GitHub
-- [x] Desafios e benefícios do desenvolvimento colaborativo relatados — ainda não documentado
+- [x] Uso de branches (`main`, `develope`, `feature/*`, `infra/*`) — evidenciado no histórico do Git
+- [ ] Divisão de responsabilidades entre os integrantes — **não encontrada documentação** disso no repositório
+- [ ] Fluxo de *Pull Requests* demonstrável — commits referenciam números (`#17`, `#19`, `#20`), mas não há confirmação de que o merge das branches foi feito via PR no GitHub
+- [ ] Desafios e benefícios do desenvolvimento colaborativo relatados — ainda não documentado
 
 ## 3. Metodologias ágeis e gerenciamento de atividades
 
 - [ ] Metodologia ágil adotada pelo grupo (Scrum, Kanban etc.) — ainda não definida/documentada
-- [ ] User Stories elaboradas — o grupo tem requisitos funcionais (`RF-GRUPO-NNN`), mas não User Stories no formato "Como \<persona\>, quero \<ação\>, para \<benefício\>"
+- [x] User Stories elaboradas — iniciadas em `docs/user_stories.md` (módulo Usuário, 10 stories com critérios de aceitação, prioridade e estimativa); demais módulos ainda pendentes
 - [ ] Quadro de gerenciamento de tarefas (Trello, Jira, GitHub Projects etc.) — não evidenciado
 - [ ] Vantagens das práticas ágeis discutidas — pendente
 
@@ -51,7 +51,7 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 ## 6. Qualidade e testes de software
 
 - [ ] Estratégia de testes definida — há uma meta de cobertura (`RNF-MANUT-002`), mas sem estratégia detalhada (unitário, integração, e2e)
-- [ ] Testes implementados — o teste que existia (`CreateUserServiceTest`) foi removido durante a reestruturação em módulos; hoje só existe o `ChronosApplicationTests`, sem testes de negócio
+- [ ] Testes implementados — o teste que existia (`CreateUserServiceTest`) foi removido durante a reestruturação em módulos; hoje não há testes de negócio no projeto
 - [ ] Resultados de testes demonstráveis — pendente
 
 ## 7. Demonstração do MVP
@@ -83,8 +83,9 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 | Modelagem de banco de dados | ✅ Completa, já implementada via Flyway |
 | Infraestrutura (Docker, PostgreSQL, Spring Boot, OpenAPI) | ✅ Configurada |
 | Estrutura de módulos (pastas por tipo) | ✅ Criada (vazia, aguardando implementação) |
+| User Stories (módulo Usuário) | ✅ Criadas em `docs/user_stories.md`, com tasks técnicas sugeridas |
 | Implementação de regras de negócio/endpoints | ❌ Pendente em todos os módulos |
 | Autenticação (JWT) | ❌ Pendente |
 | Testes automatizados | ❌ Pendente (removidos na última reestruturação) |
 | Protótipos de tela / diagramas UML | ❌ Pendente |
-| Metodologia ágil / User Stories / quadro de tarefas | ❌ Pendente |
+| Metodologia ágil / quadro de tarefas | ❌ Pendente |
