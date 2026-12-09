@@ -410,9 +410,10 @@ Como estudante com cadastro rejeitado, quero reenviar minha solicitação corrig
 para ter outra chance de acessar o sistema.
 
 ## Critérios de aceitação
-- [ ] A solicitação com o RA e o e-mail de um cadastro `REJEITADO` é aceita
-- [ ] O cadastro volta a `PENDENTE`, com os dados atualizados e sem a justificativa anterior
-- [ ] Cadastros em outra situação continuam recusando RA repetido
+- [x] A solicitação com o RA de um cadastro `REJEITADO` é aceita quando traz o mesmo e-mail ou a mesma senha do cadastro original
+- [x] O cadastro volta a `PENDENTE`, com nome, e-mail e senha atualizados e sem a justificativa anterior
+- [x] E-mail corrigido que já pertence a outro usuário é recusado
+- [x] Sem o e-mail nem a senha originais, ou com o cadastro em outra situação, o RA repetido continua recusado
 
 ## Prioridade
 Média
@@ -422,7 +423,7 @@ Média
 - Regras de negócio: RN-APR-001
 
 ## Tasks
-- [ ] **feat:** reabrir cadastro rejeitado na solicitação
+- [x] **feat:** reabrir cadastro rejeitado na solicitação
 
 ---
 

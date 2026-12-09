@@ -32,7 +32,8 @@ public class StudentController {
     private final BulkApproveStudentRegistrationService bulkApproveStudentRegistrationService;
 
     @Operation(summary = "Solicitar cadastro de estudante",
-            description = "Rota pública. O cadastro fica PENDENTE até ser aprovado.")
+            description = "Rota pública. O cadastro fica PENDENTE até ser aprovado. "
+                    + "Um cadastro REJEITADO é reaberto se o RA vier com o mesmo e-mail ou a mesma senha do cadastro original.")
     @SecurityRequirements
     @ApiResponse(responseCode = "201", description = "Solicitação registrada", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
