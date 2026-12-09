@@ -2,7 +2,7 @@
 
 ## Autenticação (AUTH)
 
-- **RF-AUTH-001** — O sistema deve permitir que os usuários realizem login através de autenticação baseada em tokens.
+- **RF-AUTH-001** — O sistema deve permitir que os usuários realizem login com RA e senha, através de autenticação baseada em tokens.
 - **RF-AUTH-002** — O sistema deve permitir que os usuários realizem logout, invalidando o token de autenticação.
 - **RF-AUTH-003** — O sistema deve permitir que os usuários solicitem recuperação e redefinição de senha.
 - **RF-AUTH-004** — O sistema deve renovar automaticamente o token de autenticação (refresh token) antes da sua expiração.

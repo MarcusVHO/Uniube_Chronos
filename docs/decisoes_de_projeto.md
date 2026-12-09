@@ -16,6 +16,7 @@
 ## Conectores e Integrações Externas (CONEC)
 
 - **DP-CONEC-001** — O acoplamento com bibliotecas e APIs externas deve ser limitado por meio de conectores (adapters/gateways), isolando o restante da aplicação de mudanças nessas dependências.
+- **DP-CONEC-002** — O hash de senhas é acessado pela interface `PasswordHasher`, em `shared/connector`, implementada com BCrypt por `BCryptPasswordHasher`.
 
 ## Banco de Dados (BD)
 

@@ -45,18 +45,18 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 
 - [x] Arquitetura definida e documentada — `docs/decisoes_de_projeto.md` (camadas + MVC)
 - [x] Organização do código-fonte por módulos de domínio — estrutura `academic`, `auth`, `calendar`, `enrollment`, `shared`, `user` já criada (pastas com `package-info.java`)
-- [ ] Padrões de projeto (Design Patterns) aplicados e identificados — ainda não há classes de negócio implementadas nos módulos para avaliar
+- [x] Padrões de projeto (Design Patterns) aplicados e identificados — Adapter (`PasswordHasher`/`BCryptPasswordHasher`, `DP-CONEC-002`), Repository, DTO e Mapper no módulo `user`
 - [x] Decisões técnicas documentadas e justificadas — `docs/decisoes_de_projeto.md` e `docs/modelagem_banco_dados.md`
 
 ## 6. Qualidade e testes de software
 
 - [ ] Estratégia de testes definida — há uma meta de cobertura (`RNF-MANUT-002`), mas sem estratégia detalhada (unitário, integração, e2e)
-- [ ] Testes implementados — iniciados: teste de contexto e teste de persistência da entidade `User` (`UserTest`) e das consultas do `UserRepository` (`UserRepositoryTest`), além dos testes unitários do `UserMapper`, do `PasswordEncoder` e do tratamento de erros; ainda sem testes de regras de negócio
+- [x] Testes implementados — unitários (`UserRegister`, `RegisterProfessorService`, `UserMapper`, `PasswordEncoder`, tratamento de erros) e de integração (entidade `User`, `UserRepository`, `POST /users/professores`)
 - [ ] Resultados de testes demonstráveis — pendente
 
 ## 7. Demonstração do MVP
 
-- [ ] Software em funcionamento — infraestrutura pronta (Spring Boot + PostgreSQL via Docker + Flyway), mas **nenhuma funcionalidade de negócio implementada** nos módulos ainda
+- [ ] Software em funcionamento — primeira funcionalidade implementada (cadastro de professor, `POST /users/professores`), ainda sem autenticação
 - [ ] Principais funcionalidades demonstráveis — pendente
 - [x] Rastreabilidade requisito → implementação — `docs/requisitos_funcionais.md` já numerado (`RF-GRUPO-NNN`), pronto para ser usado como referência quando as funcionalidades forem implementadas
 - [x] Limitações e melhorias futuras identificadas — seção "Backlog" em `docs/requisitos_funcionais.md` e "Roadmap" no `README.md`
@@ -82,10 +82,10 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 | Documentação de requisitos (RF/RNF/RN/DP) | ✅ Completa |
 | Modelagem de banco de dados | ✅ Completa, já implementada via Flyway |
 | Infraestrutura (Docker, PostgreSQL, Spring Boot, OpenAPI) | ✅ Configurada |
-| Estrutura de módulos (pastas por tipo) | ✅ Criada; módulo `user` com a entidade `User`, os enums, o `UserRepository`, o `UserResponse` e o `UserMapper`, demais vazios |
+| Estrutura de módulos (pastas por tipo) | ✅ Criada; módulo `user` em implementação, demais vazios |
 | User Stories (módulo Usuário) | ✅ Criadas em `docs/user_stories.md`, com tasks técnicas sugeridas |
-| Implementação de regras de negócio/endpoints | ❌ Pendente em todos os módulos |
+| Implementação de regras de negócio/endpoints | 🟡 Iniciada (cadastro de professor); demais pendentes |
 | Autenticação (JWT) | ❌ Pendente |
-| Testes automatizados | 🟡 Iniciados (contexto, persistência de `User`, `UserRepository` e `UserMapper`) |
+| Testes automatizados | 🟡 Unitários e de integração no módulo `user` |
 | Protótipos de tela / diagramas UML | ❌ Pendente |
 | Metodologia ágil / quadro de tarefas | ❌ Pendente |
