@@ -118,12 +118,12 @@ Como estudante, quero solicitar meu próprio cadastro no sistema
 para poder acompanhar minhas disciplinas.
 
 ## Critérios de aceitação
-- [ ] Nome obrigatório
-- [ ] E-mail obrigatório, em formato válido e único
-- [ ] RA (Registro Acadêmico) obrigatório e único
-- [ ] Senha obrigatória
-- [ ] Usuário criado com papel `ESTUDANTE` e status `PENDENTE`
-- [ ] Exibir mensagem informando que o cadastro está em análise
+- [x] Nome obrigatório
+- [x] E-mail obrigatório, em formato válido e único
+- [x] RA (Registro Acadêmico) obrigatório e único
+- [x] Senha obrigatória
+- [x] Usuário criado com papel `ESTUDANTE` e status `PENDENTE`
+- [x] Exibir mensagem informando que o cadastro está em análise
 
 ## Prioridade
 Alta
@@ -133,12 +133,12 @@ Alta
 - Regras de negócio: RN-CAD-002
 
 ## Tasks
-- [ ] **feat:** criar `RegisterStudentRequest` (`name`, `email`, `ra`, `password`)
-- [ ] **feat:** criar `RequestStudentRegistrationService`
-- [ ] **feat:** criar endpoint público `POST /users/estudantes/solicitacoes`
-- [ ] **feat:** validar RA único
-- [ ] **feat:** escrever testes unitários e de integração
-- [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
+- [x] **feat:** reutilizar `RegisterUserRequest` (`ra`, `name`, `email`, `password`)
+- [x] **feat:** criar `RequestStudentRegistrationService`
+- [x] **feat:** criar endpoint público `POST /users/estudantes/solicitacoes`
+- [x] **feat:** validar RA único
+- [x] **feat:** escrever testes unitários e de integração
+- [x] **docs:** documentar o endpoint no Swagger/OpenAPI
 
 ---
 
