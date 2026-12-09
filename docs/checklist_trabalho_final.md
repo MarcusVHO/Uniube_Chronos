@@ -51,7 +51,7 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 ## 6. Qualidade e testes de software
 
 - [ ] Estratégia de testes definida — há uma meta de cobertura (`RNF-MANUT-002`), mas sem estratégia detalhada (unitário, integração, e2e)
-- [ ] Testes implementados — o teste que existia (`CreateUserServiceTest`) foi removido durante a reestruturação em módulos; hoje não há testes de negócio no projeto
+- [ ] Testes implementados — iniciados: teste de contexto e teste de persistência da entidade `User` (`UserTest`) e das consultas do `UserRepository` (`UserRepositoryTest`), além dos testes unitários do `UserMapper`, do `PasswordEncoder` e do tratamento de erros; ainda sem testes de regras de negócio
 - [ ] Resultados de testes demonstráveis — pendente
 
 ## 7. Demonstração do MVP
@@ -82,10 +82,10 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 | Documentação de requisitos (RF/RNF/RN/DP) | ✅ Completa |
 | Modelagem de banco de dados | ✅ Completa, já implementada via Flyway |
 | Infraestrutura (Docker, PostgreSQL, Spring Boot, OpenAPI) | ✅ Configurada |
-| Estrutura de módulos (pastas por tipo) | ✅ Criada (vazia, aguardando implementação) |
+| Estrutura de módulos (pastas por tipo) | ✅ Criada; módulo `user` com a entidade `User`, os enums, o `UserRepository`, o `UserResponse` e o `UserMapper`, demais vazios |
 | User Stories (módulo Usuário) | ✅ Criadas em `docs/user_stories.md`, com tasks técnicas sugeridas |
 | Implementação de regras de negócio/endpoints | ❌ Pendente em todos os módulos |
 | Autenticação (JWT) | ❌ Pendente |
-| Testes automatizados | ❌ Pendente (removidos na última reestruturação) |
+| Testes automatizados | 🟡 Iniciados (contexto, persistência de `User`, `UserRepository` e `UserMapper`) |
 | Protótipos de tela / diagramas UML | ❌ Pendente |
 | Metodologia ágil / quadro de tarefas | ❌ Pendente |
