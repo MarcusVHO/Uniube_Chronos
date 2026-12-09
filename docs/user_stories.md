@@ -177,10 +177,10 @@ Como administrador, quero rejeitar o cadastro de um estudante, informando o moti
 para impedir o acesso de cadastros inválidos ou duplicados.
 
 ## Critérios de aceitação
-- [ ] Justificativa obrigatória ao rejeitar
-- [ ] Alterar status do usuário para `REJEITADO`
+- [x] Justificativa obrigatória ao rejeitar
+- [x] Alterar status do usuário para `REJEITADO`
 - [ ] Usuário rejeitado não deve conseguir autenticar
-- [ ] Exibir mensagem de sucesso
+- [x] Exibir mensagem de sucesso
 
 ## Prioridade
 Média
@@ -190,11 +190,11 @@ Média
 - Regras de negócio: RN-APR-001
 
 ## Tasks
-- [ ] **feat:** criar `RejectUserRequest` (`rejectionReason`)
-- [ ] **feat:** criar `RejectUserRegistrationService`
-- [ ] **feat:** criar endpoint `PATCH /users/{id}/rejeitar`
-- [ ] **feat:** escrever testes cobrindo rejeição com e sem justificativa
-- [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
+- [x] **feat:** criar `RejectUserRequest` (`rejectionReason`)
+- [x] **feat:** criar `RejectUserRegistrationService`
+- [x] **feat:** criar endpoint `PATCH /users/{id}/rejeitar`
+- [x] **feat:** escrever testes cobrindo rejeição com e sem justificativa
+- [x] **docs:** documentar o endpoint no Swagger/OpenAPI
 
 ---
 

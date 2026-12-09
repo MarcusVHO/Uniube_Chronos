@@ -1,10 +1,12 @@
 package com.marcus.chronos.user.controller;
 
 import com.marcus.chronos.shared.exception.response.ErrorResponse;
+import com.marcus.chronos.user.dto.request.RejectUserRequest;
 import com.marcus.chronos.user.dto.request.UpdateUserRequest;
 import com.marcus.chronos.user.dto.response.UserResponse;
 import com.marcus.chronos.user.service.DeactivateUserService;
 import com.marcus.chronos.user.service.ReactivateUserService;
+import com.marcus.chronos.user.service.RejectUserRegistrationService;
 import com.marcus.chronos.user.service.UpdateUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -40,6 +42,7 @@ public class UserController {
     private final DeactivateUserService deactivateUserService;
     private final ReactivateUserService reactivateUserService;
     private final ApproveUserRegistrationService approveUserRegistrationService;
+    private final RejectUserRegistrationService rejectUserRegistrationService;
 
     @Operation(summary = "Listar usuários",
             description = "Lista paginada e ordenada por nome. Ainda não exige autenticação.")
@@ -131,5 +134,20 @@ public class UserController {
     @PatchMapping("/{id}/aprovar")
     public UserResponse approve(@PathVariable Long id) {
         return approveUserRegistrationService.approve(id);
+    }
+
+    @Operation(summary = "Rejeitar cadastro de estudante", description = "Ainda não exige autenticação.")
+    @ApiResponse(responseCode = "200", description = "Cadastro rejeitado", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "USUARIO_NAO_ENCONTRADO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "SITUACAO_INVALIDA",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "500", description = "ERRO_INTERNO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @PatchMapping("/{id}/rejeitar")
+    public UserResponse reject(@PathVariable Long id, @Valid @RequestBody RejectUserRequest request) {
+        return rejectUserRegistrationService.reject(id, request);
     }
 }

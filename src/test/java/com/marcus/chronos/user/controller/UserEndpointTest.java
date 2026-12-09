@@ -94,6 +94,31 @@ class UserEndpointTest {
     }
 
     @Test
+    void rejectsPendingStudentOnlyWithReason() throws Exception {
+        User student = repository.save(new User("UE-4", "Estudante", "rejeitado.edicao@teste.com", "hash",
+                UserRole.ESTUDANTE, UserStatus.PENDENTE));
+        String body = "{\"rejectionReason\":\"RA não encontrado\"}";
+
+        reject(student.getId(), "{}")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.mensagem").value("DADOS_INVALIDOS"));
+        reject(student.getId(), "{\"rejectionReason\":\"  \"}").andExpect(status().isBadRequest());
+        assertEquals(UserStatus.PENDENTE, repository.findById(student.getId()).orElseThrow().getStatus());
+
+        reject(student.getId(), body)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("REJEITADO"))
+                .andExpect(jsonPath("$.rejectionReason").value("RA não encontrado"));
+        reject(student.getId(), body).andExpect(status().isConflict());
+        reject(manager.getId(), body).andExpect(status().isConflict());
+        reject(-1L, body).andExpect(status().isNotFound());
+    }
+
+    private ResultActions reject(Long id, String body) throws Exception {
+        return mockMvc.perform(patch("/users/{id}/rejeitar", id).contentType(MediaType.APPLICATION_JSON).content(body));
+    }
+
+    @Test
     void returnsNotFoundForUnknownUser() throws Exception {
         update(-1L, "{\"name\":\"Nome\",\"email\":\"a@teste.com\"}").andExpect(status().isNotFound());
         mockMvc.perform(patch("/users/{id}/inativar", -1L)).andExpect(status().isNotFound());
