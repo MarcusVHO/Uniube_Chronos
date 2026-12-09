@@ -32,3 +32,7 @@
 ## Acesso e Perfis (ACS)
 
 - **RN-ACS-001** — Cada perfil de usuário (administrador, gestor de curso, professor, estudante) possui permissões de acesso distintas e restritas às ações correspondentes ao seu papel no sistema.
+- **RN-ACS-002** — Apenas administradores podem editar os dados cadastrais de usuários.
+- **RN-ACS-003** — Administradores podem inativar e reativar usuários de qualquer perfil. Gestores de curso podem inativar e reativar apenas professores e estudantes.
+- **RN-ACS-004** — Professores e estudantes não podem editar, inativar nem reativar usuários.
+- **RN-ACS-005** — Apenas administradores podem aprovar o cadastro de estudantes.

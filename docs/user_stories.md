@@ -149,24 +149,24 @@ Como administrador, quero aprovar o cadastro de um estudante
 para liberar o acesso dele ao sistema.
 
 ## Critérios de aceitação
-- [ ] Listar apenas usuários com status `PENDENTE`
-- [ ] Alterar status do usuário para `ATIVO`
+- [x] Listar apenas usuários com status `PENDENTE`
+- [x] Alterar status do usuário para `ATIVO`
 - [ ] Registrar quem aprovou e quando
-- [ ] Exibir mensagem de sucesso
+- [x] Exibir mensagem de sucesso
 
 ## Prioridade
 Alta
 
 ## Rastreabilidade
 - Requisitos: RF-APR-001
-- Regras de negócio: RN-CAD-002, RN-ACS-001
+- Regras de negócio: RN-CAD-002, RN-ACS-001, RN-ACS-005
 
 ## Tasks
-- [ ] **feat:** criar `ApproveUserRegistrationService`
-- [ ] **feat:** criar endpoint `GET /users?status=PENDENTE` (fila de aprovação)
-- [ ] **feat:** criar endpoint `PATCH /users/{id}/aprovar`
-- [ ] **feat:** escrever testes cobrindo a aprovação
-- [ ] **docs:** documentar os endpoints no Swagger/OpenAPI
+- [x] **feat:** criar `ApproveUserRegistrationService`
+- [x] **feat:** criar endpoint `GET /users?status=PENDENTE` (fila de aprovação)
+- [x] **feat:** criar endpoint `PATCH /users/{id}/aprovar`
+- [x] **feat:** escrever testes cobrindo a aprovação
+- [x] **docs:** documentar os endpoints no Swagger/OpenAPI
 
 ---
 
@@ -238,13 +238,14 @@ para corrigir informações incorretas ou desatualizadas.
 - [x] Validar que o novo e-mail não está em uso por outro usuário
 - [x] Não permitir alterar o papel (role) por esta operação
 - [x] Exibir mensagem de sucesso
+- [ ] Apenas administrador pode editar
 
 ## Prioridade
 Média
 
 ## Rastreabilidade
 - Requisitos: RF-CAD-012
-- Regras de negócio: RN-ACS-001
+- Regras de negócio: RN-ACS-001, RN-ACS-002, RN-ACS-004
 
 ## Tasks
 - [x] **feat:** criar `UpdateUserRequest` (`name`, `email`)
@@ -258,7 +259,7 @@ Média
 ### Inativar usuário
 
 ## User Story
-Como administrador, quero inativar um usuário
+Como administrador ou gestor de curso, quero inativar um usuário
 para revogar o acesso dele sem apagar seu histórico.
 
 ## Critérios de aceitação
@@ -266,13 +267,14 @@ para revogar o acesso dele sem apagar seu histórico.
 - [ ] Usuário inativado não deve conseguir autenticar
 - [x] Dados do usuário permanecem no banco
 - [x] Exibir mensagem de sucesso
+- [ ] Administrador pode inativar qualquer usuário; gestor de curso, apenas professor ou estudante
 
 ## Prioridade
 Média
 
 ## Rastreabilidade
 - Requisitos: RF-CAD-013
-- Regras de negócio: RN-CAD-005, RN-ACS-001
+- Regras de negócio: RN-CAD-005, RN-ACS-001, RN-ACS-003, RN-ACS-004
 
 ## Tasks
 - [x] **feat:** criar `DeactivateUserService`
@@ -285,19 +287,20 @@ Média
 ### Reativar usuário
 
 ## User Story
-Como administrador, quero reativar um usuário previamente inativado
+Como administrador ou gestor de curso, quero reativar um usuário previamente inativado
 para restaurar o acesso dele ao sistema.
 
 ## Critérios de aceitação
 - [x] Alterar status do usuário de `INATIVO` para `ATIVO`
 - [x] Exibir mensagem de sucesso
+- [ ] Administrador pode reativar qualquer usuário; gestor de curso, apenas professor ou estudante
 
 ## Prioridade
 Baixa
 
 ## Rastreabilidade
 - Requisitos: RF-CAD-013
-- Regras de negócio: RN-CAD-005 *(inversa — reativação não tem regra específica; aplicado por simetria)*, RN-ACS-001
+- Regras de negócio: RN-CAD-005 *(inversa — reativação não tem regra específica; aplicado por simetria)*, RN-ACS-001, RN-ACS-003, RN-ACS-004
 
 ## Tasks
 - [x] **feat:** criar `ReactivateUserService`
@@ -338,3 +341,5 @@ Alta
 
 - [ ] **infra:** proteger todos os endpoints de `user` com autenticação/autorização por papel assim que o módulo `auth` existir
 - [ ] **infra:** revisar variáveis de ambiente (`.env.example`) caso a lib de segurança escolhida precise de novas configurações (ex: segredo de hash, política de senha)
+- [ ] **docs:** definir se gestores de curso podem consultar usuários (hoje `RF-CON` cita apenas administradores)
+- [ ] **docs:** definir se um administrador pode inativar a própria conta

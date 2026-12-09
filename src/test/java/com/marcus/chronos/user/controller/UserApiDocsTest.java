@@ -24,6 +24,7 @@ class UserApiDocsTest {
                 .perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.paths['/users'].get.responses['200']").exists())
-                .andExpect(jsonPath("$.paths['/users/{id}'].get.responses['404']").exists());
+                .andExpect(jsonPath("$.paths['/users/{id}'].get.responses['404']").exists())
+                .andExpect(jsonPath("$.paths['/users/{id}/aprovar'].patch.responses['409']").exists());
     }
 }
