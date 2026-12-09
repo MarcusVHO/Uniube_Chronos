@@ -1,9 +1,9 @@
 package com.marcus.chronos.shared.exception.handler;
 
 import com.marcus.chronos.shared.exception.response.ErrorResponse;
-import com.marcus.chronos.shared.exception.user.EmailJaCadastradoException;
-import com.marcus.chronos.shared.exception.user.RaJaCadastradoException;
-import com.marcus.chronos.shared.exception.user.UsuarioNaoEncontradoException;
+import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;
+import com.marcus.chronos.shared.exception.user.RaAlreadyRegisteredException;
+import com.marcus.chronos.shared.exception.user.UserNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -21,18 +21,18 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
-    @ExceptionHandler(EmailJaCadastradoException.class)
-    public ResponseEntity<Object> handleEmail(EmailJaCadastradoException ex) {
+    @ExceptionHandler(EmailAlreadyRegisteredException.class)
+    public ResponseEntity<Object> handleEmailAlreadyRegistered(EmailAlreadyRegisteredException ex) {
         return error(HttpStatus.CONFLICT, "EMAIL_JA_CADASTRADO", ex.getMessage());
     }
 
-    @ExceptionHandler(RaJaCadastradoException.class)
-    public ResponseEntity<Object> handleRa(RaJaCadastradoException ex) {
+    @ExceptionHandler(RaAlreadyRegisteredException.class)
+    public ResponseEntity<Object> handleRaAlreadyRegistered(RaAlreadyRegisteredException ex) {
         return error(HttpStatus.CONFLICT, "RA_JA_CADASTRADO", ex.getMessage());
     }
 
-    @ExceptionHandler(UsuarioNaoEncontradoException.class)
-    public ResponseEntity<Object> handleUsuario(UsuarioNaoEncontradoException ex) {
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<Object> handleUserNotFound(UserNotFoundException ex) {
         return error(HttpStatus.NOT_FOUND, "USUARIO_NAO_ENCONTRADO", ex.getMessage());
     }
 

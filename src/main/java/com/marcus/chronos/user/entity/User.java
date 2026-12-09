@@ -47,7 +47,7 @@ public class User {
     @Column(nullable = false, length = 20)
     private UserRole role;
 
-    @Column(length = 20, unique = true)
+    @Column(nullable = false, length = 20, unique = true)
     private String ra;
 
     @Enumerated(EnumType.STRING)
@@ -72,7 +72,8 @@ public class User {
     @Setter(AccessLevel.NONE)
     private LocalDateTime updatedAt;
 
-    public User(String name, String email, String passwordHash, UserRole role, UserStatus status) {
+    public User(String ra, String name, String email, String passwordHash, UserRole role, UserStatus status) {
+        this.ra = ra;
         this.name = name;
         this.email = email;
         this.passwordHash = passwordHash;

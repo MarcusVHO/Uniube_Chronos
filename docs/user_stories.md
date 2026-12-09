@@ -14,7 +14,7 @@
 - [ ] **feat:** criar `UserMapper` (entidade → `UserResponse`)
 - [ ] **build:** adicionar dependência de segurança ao `pom.xml` para hashing de senha (ex: `spring-boot-starter-security`, que já traz `BCryptPasswordEncoder`)
 - [ ] **feat:** configurar bean de `PasswordEncoder` (BCrypt) e aplicar no fluxo de cadastro (ver RNF-SEG-001)
-- [ ] **feat:** criar exceções do módulo em `shared/exception` (`EmailJaCadastradoException`, `RaJaCadastradoException`, `UsuarioNaoEncontradoException`)
+- [ ] **feat:** criar exceções do módulo em `shared/exception` (`EmailAlreadyRegisteredException`, `RaAlreadyRegisteredException`, `UserNotFoundException`)
 
 ---
 
@@ -25,6 +25,7 @@ Como administrador, quero cadastrar professores
 para que eles possam acessar o sistema e gerenciar suas disciplinas.
 
 ## Critérios de aceitação
+- [ ] RA (Registro Acadêmico) obrigatório e único
 - [ ] Nome obrigatório
 - [ ] E-mail obrigatório, em formato válido e único
 - [ ] Senha obrigatória
@@ -39,10 +40,10 @@ Alta
 - Regras de negócio: RN-CAD-001, RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** criar `RegisterUserRequest` (`name`, `email`, `password`) — reutilizado nas stories "Cadastrar gestor de curso" e "Cadastrar administrador"
+- [ ] **feat:** criar `RegisterUserRequest` (`ra`, `name`, `email`, `password`) — reutilizado nas stories "Cadastrar gestor de curso" e "Cadastrar administrador"
 - [ ] **feat:** criar `RegisterProfessorService`
 - [ ] **feat:** criar endpoint `POST /users/professores`
-- [ ] **feat:** validar e-mail único no service
+- [ ] **feat:** validar RA e e-mail únicos no service
 - [ ] **feat:** escrever testes unitários do `RegisterProfessorService`
 - [ ] **feat:** escrever teste de integração do endpoint
 - [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
@@ -56,6 +57,7 @@ Como administrador, quero cadastrar gestores de curso
 para que eles possam gerenciar feriados, eventos e palestras do curso.
 
 ## Critérios de aceitação
+- [ ] RA (Registro Acadêmico) obrigatório e único
 - [ ] Nome obrigatório
 - [ ] E-mail obrigatório, em formato válido e único
 - [ ] Senha obrigatória
@@ -72,7 +74,7 @@ Alta
 ## Tasks
 - [ ] **feat:** criar `RegisterManagerService` (reutiliza `RegisterUserRequest`)
 - [ ] **feat:** criar endpoint `POST /users/gestores`
-- [ ] **feat:** validar e-mail único no service
+- [ ] **feat:** validar RA e e-mail únicos no service
 - [ ] **feat:** escrever testes unitários do `RegisterManagerService`
 - [ ] **feat:** escrever teste de integração do endpoint
 - [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
@@ -86,6 +88,7 @@ Como administrador, quero cadastrar outros administradores
 para compartilhar a gestão do sistema com outras pessoas de confiança.
 
 ## Critérios de aceitação
+- [ ] RA (Registro Acadêmico) obrigatório e único
 - [ ] Nome, e-mail e senha obrigatórios
 - [ ] E-mail único
 - [ ] Usuário criado com papel `ADMIN` e status `ATIVO`
@@ -101,7 +104,7 @@ Média
 ## Tasks
 - [ ] **feat:** criar `RegisterAdminService` (reutiliza `RegisterUserRequest`)
 - [ ] **feat:** criar endpoint `POST /users/administradores`
-- [ ] **feat:** validar e-mail único no service
+- [ ] **feat:** validar RA e e-mail únicos no service
 - [ ] **feat:** escrever testes unitários do `RegisterAdminService`
 - [ ] **feat:** escrever teste de integração do endpoint
 - [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
@@ -301,6 +304,33 @@ Baixa
 - [ ] **feat:** criar endpoint `PATCH /users/{id}/reativar`
 - [ ] **feat:** escrever testes cobrindo a transição de `INATIVO` para `ATIVO`
 - [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
+
+---
+
+### Consultar professores
+
+## User Story
+Como administrador, quero consultar os professores cadastrados
+para encontrar e conferir os dados de cada um.
+
+## Critérios de aceitação
+- [x] Lista paginada e ordenada por nome (20 por página, máximo 100)
+- [x] Filtros opcionais e combináveis por nome, RA e situação
+- [x] Consulta de um professor por id, com erro 404 se não existir ou não for professor
+- [x] A senha nunca é exibida
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-CON-001, RF-CON-002, RF-CON-003
+- Regras de negócio: RN-ACS-001 *(pendente até existir autenticação)*
+
+## Tasks
+- [x] **feat:** criar `ListUsersService` e `FindUserService`
+- [x] **feat:** criar endpoints `GET /users/professores` e `GET /users/professores/{id}`
+- [x] **feat:** escrever testes das consultas
+- [x] **docs:** documentar os endpoints no Swagger/OpenAPI
 
 ---
 

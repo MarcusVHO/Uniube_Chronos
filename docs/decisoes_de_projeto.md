@@ -12,10 +12,12 @@
 - **DP-MOD-004** — Serviços devem ser nomeados por ação/caso de uso (ex: `RegisterUserService`), evitando um serviço único e genérico por entidade.
 - **DP-MOD-005** — Deve haver mappers dedicados para conversão entre entidades e DTOs.
 - **DP-MOD-006** — Os módulos de domínio são `user`, `auth`, `academic`, `enrollment` e `calendar`. O módulo `auth` contém apenas `controller`, `service` e `dto`. Código comum fica em `shared` e configurações em `config`.
+- **DP-MOD-007** — Os controllers do módulo `user` são divididos por perfil (ex: `ProfessorController` em `/users/professores`). Ações comuns a todos os perfis ficam no `UserController`.
 
 ## Conectores e Integrações Externas (CONEC)
 
 - **DP-CONEC-001** — O acoplamento com bibliotecas e APIs externas deve ser limitado por meio de conectores (adapters/gateways), isolando o restante da aplicação de mudanças nessas dependências.
+- **DP-CONEC-002** — O hash de senhas é acessado pela interface `PasswordHasher`, em `shared/connector`, implementada com BCrypt por `BCryptPasswordHasher`.
 
 ## Banco de Dados (BD)
 

@@ -37,7 +37,7 @@ erDiagram
 | email | VARCHAR(150) | NOT NULL, UNIQUE *(a adicionar)* |
 | password_hash | VARCHAR(255) | NOT NULL |
 | role | VARCHAR(20) | NOT NULL — enum `ADMIN`, `GESTOR`, `DOCENTE`, `ESTUDANTE` *(`GESTOR` a adicionar ao enum atual)* |
-| ra | VARCHAR(20) | NULLABLE, UNIQUE — preenchido apenas quando `role = ESTUDANTE` |
+| ra | VARCHAR(20) | NOT NULL, UNIQUE — identificador de login de todos os perfis |
 | status | VARCHAR(20) | NOT NULL — enum `PENDENTE`, `ATIVO`, `INATIVO`, `REJEITADO` *(a adicionar)* |
 | approved_by_id | BIGINT | FK → `users.id`, NULLABLE |
 | approved_at | TIMESTAMP | NULLABLE |

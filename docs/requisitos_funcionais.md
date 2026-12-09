@@ -2,7 +2,7 @@
 
 ## Autenticação (AUTH)
 
-- **RF-AUTH-001** — O sistema deve permitir que os usuários realizem login através de autenticação baseada em tokens.
+- **RF-AUTH-001** — O sistema deve permitir que os usuários realizem login com RA e senha, através de autenticação baseada em tokens.
 - **RF-AUTH-002** — O sistema deve permitir que os usuários realizem logout, invalidando o token de autenticação.
 - **RF-AUTH-003** — O sistema deve permitir que os usuários solicitem recuperação e redefinição de senha.
 - **RF-AUTH-004** — O sistema deve renovar automaticamente o token de autenticação (refresh token) antes da sua expiração.
@@ -26,6 +26,12 @@
 - **RF-CAD-015** — O sistema deve permitir que mais de um professor seja associado a uma mesma turma/disciplina.
 - **RF-CAD-016** — O sistema deve permitir que o estudante cancele/remova o acompanhamento de uma disciplina.
 - **RF-CAD-017** — O sistema deve permitir que professores cadastrem estudantes em massa em suas disciplinas/turmas, por meio de uma lista de RA (Registro Acadêmico), sem necessidade de aprovação por parte do estudante.
+
+## Consulta (CON)
+
+- **RF-CON-001** — O sistema deve permitir que administradores listem os usuários por perfil (professores, gestores, administradores e estudantes), com paginação.
+- **RF-CON-002** — O sistema deve permitir que administradores filtrem a listagem de usuários por nome, RA e situação do cadastro.
+- **RF-CON-003** — O sistema deve permitir que administradores consultem os dados de um usuário específico, sem exibir a senha.
 
 ## Aprovação (APR)
 

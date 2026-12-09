@@ -7,6 +7,7 @@
 - **RN-CAD-003** — Toda disciplina e toda turma devem obrigatoriamente estar vinculadas a um campus e a uma cidade.
 - **RN-CAD-004** — Um estudante cadastrado em massa pelo professor (via lista de RA) tem seu acompanhamento da disciplina/turma efetivado automaticamente, sem necessidade de aprovação adicional.
 - **RN-CAD-005** — Um usuário inativado não pode se autenticar no sistema, mas seus dados e histórico são preservados.
+- **RN-CAD-006** — Todo usuário deve ter um RA único, usado com a senha para fazer login. O e-mail é obrigatório e único, mas não é usado para login.
 
 ## Vínculo Professor–Disciplina–Turma (VIN)
 
