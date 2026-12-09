@@ -460,10 +460,10 @@ Como administrador, quero cadastrar disciplinas teóricas e práticas em cada ca
 para montar a oferta acadêmica.
 
 ## Critérios de aceitação
-- [ ] Matéria ("disciplina mãe") com nome e código único
-- [ ] Disciplina vinculada a uma matéria e a um campus, do tipo teórica ou prática
-- [ ] Não repetir matéria, campus e tipo
-- [ ] Listar disciplinas por campus
+- [x] Matéria ("disciplina mãe") com nome e código único
+- [x] Disciplina vinculada a uma matéria e a um campus, do tipo teórica ou prática
+- [x] Não repetir matéria, campus e tipo
+- [x] Listar disciplinas por campus
 
 ## Prioridade
 Alta
@@ -473,8 +473,8 @@ Alta
 - Regras de negócio: RN-CAD-003, RN-VIN-002, RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** cadastrar matérias
-- [ ] **feat:** cadastrar e listar disciplinas
+- [x] **feat:** cadastrar matérias
+- [x] **feat:** cadastrar e listar disciplinas
 
 ---
 

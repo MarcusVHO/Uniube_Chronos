@@ -38,8 +38,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/auth/logout").authenticated()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/error").permitAll()
                         .requestMatchers(HttpMethod.POST, "/cidades").hasRole(ADMIN)
-                        .requestMatchers(HttpMethod.GET, "/cidades", "/campi").authenticated()
-                        .requestMatchers(HttpMethod.POST, "/campi").hasRole(ADMIN)
+                        .requestMatchers(HttpMethod.GET, "/cidades", "/campi", "/materias", "/disciplinas").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/campi", "/materias", "/disciplinas").hasRole(ADMIN)
                         .requestMatchers(HttpMethod.POST, "/users/professores", "/users/gestores",
                                 "/users/administradores", "/users/estudantes/aprovacao-em-massa").hasRole(ADMIN)
                         .requestMatchers(HttpMethod.PATCH, "/users/*/aprovar", "/users/*/rejeitar").hasRole(ADMIN)
