@@ -60,10 +60,6 @@ O **Chronos** resolve esse problema oferecendo um calendário didático onde **p
 | Linguagem | Java 21 |
 | Framework | Spring Boot 4.1.2 |
 | Persistência | Spring Data JPA |
-| Banco de dados | PostgreSQL |
-| Migrations | Flyway |
-| Log | SLF4J + Logback |
-| Documentação da API | OpenAPI / Swagger UI (springdoc) |
 | Validação | Spring Validation |
 | Boilerplate | Lombok |
 | Build | Maven (`mvnw`) |
@@ -88,20 +84,6 @@ src/main/java/com/marcus/chronos/
     └─ service/          # Regras de negócio
 ```
 
-## 🚀 Como executar
-
-Pré-requisitos: Java 21, Maven e Docker.
-
-```bash
-cp .env.example .env              # defina DB_PASSWORD (apenas na primeira vez)
-docker compose up -d --wait       # PostgreSQL na porta 5433
-mvn spring-boot:run
-```
-
-Os perfis `dev` e `test` leem o `.env` da raiz do projeto. Em produção, use variáveis de ambiente.
-
-Swagger UI (perfil `dev`): http://localhost:8080/swagger-ui.html
-
 ## 📚 Documentação
 
 O levantamento de requisitos do projeto está versionado em [`docs/`](./docs):
@@ -112,6 +94,9 @@ O levantamento de requisitos do projeto está versionado em [`docs/`](./docs):
 | [`requisitos_nao_funcionais.md`](./docs/requisitos_nao_funcionais.md) | Atributos de qualidade (segurança, desempenho, usabilidade...) | `RNF-GRUPO-NNN` |
 | [`regras_de_negocio.md`](./docs/regras_de_negocio.md) | Restrições e políticas de negócio | `RN-GRUPO-NNN` |
 | [`decisoes_de_projeto.md`](./docs/decisoes_de_projeto.md) | Decisões de arquitetura, estrutura e padrões do código | `DP-GRUPO-NNN` |
+| [`modelagem_banco_dados.md`](./docs/modelagem_banco_dados.md) | Modelo relacional: entidades, atributos e relacionamentos | Diagrama ER + dicionário de dados |
+| [`user_stories.md`](./docs/user_stories.md) | User stories e tarefas técnicas por módulo | Nome descritivo (rastreado via RF/RN) |
+| [`checklist_trabalho_final.md`](./docs/checklist_trabalho_final.md) | Checklist de entrega do trabalho final da disciplina | — |
 
 ## 🗺️ Roadmap
 
