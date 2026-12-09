@@ -21,7 +21,7 @@
 - **RF-CAD-010** — O sistema deve permitir que administradores deleguem turmas aos professores vinculados às disciplinas.
 - **RF-CAD-011** — O sistema deve permitir que estudantes solicitem o acompanhamento das disciplinas/turmas nas quais têm aula.
 - **RF-CAD-012** — O sistema deve permitir que administradores editem os dados cadastrais de usuários (professores, gestores e estudantes).
-- **RF-CAD-013** — O sistema deve permitir que administradores inativem e reativem usuários, sem exclusão definitiva dos dados.
+- **RF-CAD-013** — O sistema deve permitir que administradores inativem e reativem usuários, e que gestores de curso inativem e reativem professores e estudantes, sem exclusão definitiva dos dados.
 - **RF-CAD-014** — O sistema deve permitir que administradores cadastrem outros administradores.
 - **RF-CAD-015** — O sistema deve permitir que mais de um professor seja associado a uma mesma turma/disciplina.
 - **RF-CAD-016** — O sistema deve permitir que o estudante cancele/remova o acompanhamento de uma disciplina.
