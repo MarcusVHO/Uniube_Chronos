@@ -14,6 +14,8 @@ chronos:
   security:
     jwt:
       secret: segredo-exclusivo-dos-testes-automatizados
+      expiration: 15m
+      refresh-expiration: 7d
   admin:
     ra: ""
     name: ""

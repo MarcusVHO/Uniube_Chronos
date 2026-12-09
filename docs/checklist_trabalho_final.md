@@ -85,7 +85,7 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 | Estrutura de módulos (pastas por tipo) | ✅ Criada; módulo `user` em implementação, demais vazios |
 | User Stories (módulo Usuário) | ✅ Criadas em `docs/user_stories.md`, com tasks técnicas sugeridas |
 | Implementação de regras de negócio/endpoints | 🟡 Iniciada (cadastro de professores, gestores e administradores, solicitação, aprovação (individual e em massa) e rejeição de cadastro de estudante, consulta, edição, inativação e reativação de usuários); demais pendentes |
-| Autenticação (JWT) | ✅ Login e permissões por perfil; logout, refresh token e recuperação de senha pendentes |
+| Autenticação (JWT) | ✅ Login, refresh token, logout, limite de tentativas e permissões por perfil; recuperação de senha pendente |
 | Testes automatizados | 🟡 Unitários e de integração no módulo `user` |
 | Protótipos de tela / diagramas UML | ❌ Pendente |
 | Metodologia ágil / quadro de tarefas | ❌ Pendente |

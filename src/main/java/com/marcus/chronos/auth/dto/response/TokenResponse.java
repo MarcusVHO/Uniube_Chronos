@@ -10,6 +10,9 @@ public record TokenResponse(
         String type,
 
         @Schema(description = "Validade em segundos", example = "3600")
-        long expiresIn
+        long expiresIn,
+
+        @Schema(description = "Usado em /auth/refresh para renovar o token; vale uma única vez")
+        String refreshToken
 ) {
 }

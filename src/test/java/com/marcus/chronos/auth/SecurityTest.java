@@ -1,7 +1,8 @@
 package com.marcus.chronos.auth;
 
 import com.marcus.chronos.shared.connector.PasswordHasher;
-import com.marcus.chronos.shared.connector.TokenIssuer;
+import com.marcus.chronos.auth.dto.response.TokenResponse;
+import com.marcus.chronos.auth.service.SessionService;
 import com.marcus.chronos.user.entity.User;
 import com.marcus.chronos.user.enums.UserRole;
 import com.marcus.chronos.user.enums.UserStatus;
@@ -13,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
@@ -20,6 +22,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -41,7 +44,9 @@ class SecurityTest {
     @Autowired
     private PasswordHasher passwordHasher;
     @Autowired
-    private TokenIssuer tokenIssuer;
+    private SessionService sessionService;
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     private MockMvc mockMvc;
     private User admin;
@@ -65,7 +70,8 @@ class SecurityTest {
         String body = login("SEC-1", PASSWORD)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.type").value("Bearer"))
-                .andExpect(jsonPath("$.expiresIn").value(3600))
+                .andExpect(jsonPath("$.expiresIn").value(900))
+                .andExpect(jsonPath("$.refreshToken").isNotEmpty())
                 .andReturn().getResponse().getContentAsString();
         String token = body.split("\"token\":\"")[1].split("\"")[0];
 
@@ -156,6 +162,89 @@ class SecurityTest {
                 .andExpect(status().isCreated());
     }
 
+    @Test
+    void refreshRotatesTheTokenAndReuseClosesTheSession() throws Exception {
+        TokenResponse first = sessionService.open(admin.getId());
+        String body = refresh(first.refreshToken()).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        String second = field(body, "refreshToken");
+        assertNotEquals(first.refreshToken(), second);
+        withToken(field(body, "token"), HttpMethod.GET, "/users").andExpect(status().isOk());
+
+        refresh(first.refreshToken()).andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.mensagem").value("REFRESH_TOKEN_INVALIDO"));
+        refresh(second).andExpect(status().isUnauthorized());
+        withToken(first.token(), HttpMethod.GET, "/users").andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void rejectsMalformedRefreshToken() throws Exception {
+        refresh("abc").andExpect(status().isUnauthorized());
+        refresh("abc.def").andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void logoutClosesOnlyTheCurrentSession() throws Exception {
+        TokenResponse phone = sessionService.open(admin.getId());
+        TokenResponse computer = sessionService.open(admin.getId());
+
+        withToken(phone.token(), HttpMethod.POST, "/auth/logout").andExpect(status().isNoContent());
+
+        withToken(phone.token(), HttpMethod.GET, "/users").andExpect(status().isUnauthorized());
+        refresh(phone.refreshToken()).andExpect(status().isUnauthorized());
+        withToken(computer.token(), HttpMethod.GET, "/users").andExpect(status().isOk());
+        mockMvc.perform(request(HttpMethod.POST, "/auth/logout")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void reactivationDoesNotBringOldSessionsBack() throws Exception {
+        TokenResponse session = sessionService.open(professor.getId());
+
+        as(admin, HttpMethod.PATCH, "/users/" + professor.getId() + "/inativar").andExpect(status().isOk());
+        as(admin, HttpMethod.PATCH, "/users/" + professor.getId() + "/reativar").andExpect(status().isOk());
+
+        refresh(session.refreshToken()).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void blocksAfterFiveFailuresUntilTheLockExpires() throws Exception {
+        for (String ra : List.of("SEC-1", "NAO-EXISTE")) {
+            for (int attempt = 0; attempt < 5; attempt++) {
+                refused(ra, "senha-errada");
+            }
+            login(ra, PASSWORD).andExpect(status().isTooManyRequests())
+                    .andExpect(jsonPath("$.mensagem").value("LOGIN_BLOQUEADO"));
+        }
+
+        jdbcTemplate.update("UPDATE login_attempt SET locked_until = ? WHERE ra = 'SEC-1'",
+                LocalDateTime.now().minusMinutes(1));
+        login("SEC-1", PASSWORD).andExpect(status().isOk());
+    }
+
+    @Test
+    void successfulLoginResetsTheCount() throws Exception {
+        for (int round = 0; round < 2; round++) {
+            for (int attempt = 0; attempt < 4; attempt++) {
+                refused("SEC-1", "senha-errada");
+            }
+            login("SEC-1", PASSWORD).andExpect(status().isOk());
+        }
+    }
+
+    private ResultActions refresh(String refreshToken) throws Exception {
+        return mockMvc.perform(request(HttpMethod.POST, "/auth/refresh")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"refreshToken\":\"%s\"}".formatted(refreshToken)));
+    }
+
+    private ResultActions withToken(String token, HttpMethod method, String path) throws Exception {
+        return mockMvc.perform(request(method, path).header("Authorization", "Bearer " + token));
+    }
+
+    private static String field(String json, String name) {
+        return json.split("\"" + name + "\":\"")[1].split("\"")[0];
+    }
+
     private ResultActions login(String ra, String password) throws Exception {
         return mockMvc.perform(request(HttpMethod.POST, "/auth/login")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -171,7 +260,7 @@ class SecurityTest {
 
     private ResultActions as(User actor, HttpMethod method, String path) throws Exception {
         return mockMvc.perform(request(method, path)
-                .header("Authorization", "Bearer " + tokenIssuer.issue(actor.getId()).value()));
+                .header("Authorization", "Bearer " + sessionService.open(actor.getId()).token()));
     }
 
     private User save(String ra, UserRole role, UserStatus status) {

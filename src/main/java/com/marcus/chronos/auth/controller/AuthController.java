@@ -12,6 +12,14 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.marcus.chronos.auth.dto.request.RefreshTokenRequest;
+import com.marcus.chronos.auth.service.SessionService;
+import com.marcus.chronos.shared.connector.TokenIssuer;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import java.util.UUID;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,10 +28,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
-@Tag(name = "Autenticação", description = "Login por RA e senha")
+@Tag(name = "Autenticação", description = "Login, renovação de token e logout")
 public class AuthController {
 
     private final LoginService loginService;
+    private final SessionService sessionService;
 
     @Operation(summary = "Entrar", description = "Rota pública. Apenas usuários ATIVOS recebem o token.")
     @SecurityRequirements
@@ -34,8 +43,36 @@ public class AuthController {
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @ApiResponse(responseCode = "500", description = "ERRO_INTERNO",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "429", description = "LOGIN_BLOQUEADO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @PostMapping("/login")
     public TokenResponse login(@Valid @RequestBody LoginRequest request) {
         return loginService.login(request);
+    }
+
+    @Operation(summary = "Renovar token", description = "Rota pública. Devolve um novo par e invalida o refresh token usado.")
+    @SecurityRequirements
+    @ApiResponse(responseCode = "200", description = "Tokens renovados", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "401", description = "REFRESH_TOKEN_INVALIDO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "500", description = "ERRO_INTERNO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @PostMapping("/refresh")
+    public TokenResponse refresh(@Valid @RequestBody RefreshTokenRequest request) {
+        return sessionService.refresh(request.refreshToken());
+    }
+
+    @Operation(summary = "Sair", description = "Encerra a sessão do token usado.")
+    @ApiResponse(responseCode = "204", description = "Sessão encerrada")
+    @ApiResponse(responseCode = "401", description = "NAO_AUTENTICADO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "500", description = "ERRO_INTERNO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @PostMapping("/logout")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void logout(@AuthenticationPrincipal Jwt jwt) {
+        sessionService.close(UUID.fromString(jwt.getClaimAsString(TokenIssuer.SESSION_CLAIM)));
     }
 }

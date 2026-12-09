@@ -12,7 +12,8 @@ chronos:
   security:
     jwt:
       secret: ${JWT_SECRET}
-      expiration: ${JWT_EXPIRATION:1h}
+      expiration: ${JWT_EXPIRATION:15m}
+      refresh-expiration: ${JWT_REFRESH_EXPIRATION:7d}
   admin:
     ra: ${ADMIN_RA:}
     name: ${ADMIN_NAME:}

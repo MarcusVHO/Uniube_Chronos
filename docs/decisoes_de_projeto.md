@@ -11,7 +11,7 @@
 - **DP-MOD-003** — A pasta `dto` de cada módulo deve ser subdividida em `request` e `response`.
 - **DP-MOD-004** — Serviços devem ser nomeados por ação/caso de uso (ex: `RegisterUserService`), evitando um serviço único e genérico por entidade.
 - **DP-MOD-005** — Deve haver mappers dedicados para conversão entre entidades e DTOs.
-- **DP-MOD-006** — Os módulos de domínio são `user`, `auth`, `academic`, `enrollment` e `calendar`. O módulo `auth` contém apenas `controller`, `service` e `dto`. Código comum fica em `shared` e configurações em `config`.
+- **DP-MOD-006** — Os módulos de domínio são `user`, `auth`, `academic`, `enrollment` e `calendar`. O módulo `auth` contém apenas `controller`, `service`, `dto`, `entity` e `repository`. Código comum fica em `shared` e configurações em `config`.
 - **DP-MOD-007** — Os controllers do módulo `user` são divididos por perfil (ex: `ProfessorController` em `/users/professores`). Consultas e ações comuns a todos os perfis ficam no `UserController`.
 
 ## Conectores e Integrações Externas (CONEC)
@@ -43,3 +43,4 @@
 - **DP-API-002** — O Swagger UI e o `/v3/api-docs` devem estar disponíveis apenas no perfil `dev`.
 - **DP-API-003** — Todo erro da API deve responder no formato `{ "mensagem", "descricao", "status" }`: `mensagem` é o código do erro (ex: `DADOS_INVALIDOS`), `descricao` é o texto legível (ex: "Campos inválidos") e `status` é o código HTTP. O tratamento é centralizado no `GlobalExceptionHandler`, em `shared/exception/handler`.
 - **DP-API-004** — A API é protegida por token JWT (HS256), sem sessão. As regras por rota ficam em `config/SecurityConfig`, e rota sem regra é bloqueada. A cada requisição, o perfil e a situação do usuário são lidos do banco.
+- **DP-API-005** — O token de acesso vale 15 minutos e pertence a uma sessão. O refresh token vale 7 dias, é trocado a cada uso e apenas o seu hash é armazenado. O logout e o reuso de um refresh token encerram a sessão; a inativação encerra todas as sessões do usuário.

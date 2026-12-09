@@ -1,6 +1,6 @@
 package com.marcus.chronos.user.controller;
 
-import com.marcus.chronos.shared.connector.TokenIssuer;
+import com.marcus.chronos.auth.service.SessionService;
 import com.marcus.chronos.user.entity.User;
 import com.marcus.chronos.user.enums.UserRole;
 import com.marcus.chronos.user.enums.UserStatus;
@@ -37,7 +37,7 @@ class UserEndpointTest {
     private UserRepository repository;
 
     @Autowired
-    private TokenIssuer tokenIssuer;
+    private SessionService sessionService;
 
     private MockMvc mockMvc;
     private User admin;
@@ -49,7 +49,7 @@ class UserEndpointTest {
                 UserRole.ADMIN, UserStatus.ATIVO));
         mockMvc = MockMvcBuilders.webAppContextSetup(context)
                 .addFilters(context.getBean("springSecurityFilterChain", Filter.class))
-                .defaultRequest(get("/").header("Authorization", "Bearer " + tokenIssuer.issue(admin.getId()).value()))
+                .defaultRequest(get("/").header("Authorization", "Bearer " + sessionService.open(admin.getId()).token()))
                 .build();
         manager = save("UE-1", "gestor.edicao@teste.com");
         save("UE-2", "outro.edicao@teste.com");

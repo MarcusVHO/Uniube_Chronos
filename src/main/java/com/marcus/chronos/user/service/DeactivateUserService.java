@@ -1,5 +1,6 @@
 package com.marcus.chronos.user.service;
 
+import com.marcus.chronos.auth.service.SessionService;
 import com.marcus.chronos.shared.exception.user.InvalidUserStatusException;
 import com.marcus.chronos.shared.exception.user.UserNotFoundException;
 import com.marcus.chronos.user.dto.response.UserResponse;
@@ -18,6 +19,7 @@ public class DeactivateUserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final UserStatusPolicy userStatusPolicy;
+    private final SessionService sessionService;
 
     @Transactional
     public UserResponse deactivate(Long id) {
@@ -27,6 +29,7 @@ public class DeactivateUserService {
             throw new InvalidUserStatusException("Somente usuários ativos podem ser inativados");
         }
         user.setStatus(UserStatus.INATIVO);
+        sessionService.closeAll(user.getId());
         return userMapper.toResponse(userRepository.saveAndFlush(user));
     }
 }

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.UUID;
 
 @Component
 public class JwtTokenIssuer implements TokenIssuer {
@@ -23,10 +24,11 @@ public class JwtTokenIssuer implements TokenIssuer {
     }
 
     @Override
-    public Token issue(Long userId) {
+    public Token issue(Long userId, UUID sessionId) {
         Instant now = Instant.now();
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .subject(userId.toString())
+                .claim(SESSION_CLAIM, sessionId.toString())
                 .issuedAt(now)
                 .expiresAt(now.plus(expiration))
                 .build();

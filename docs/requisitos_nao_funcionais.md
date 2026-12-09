@@ -6,7 +6,7 @@
 - **RNF-SEG-002** — Tokens de autenticação devem ter tempo de expiração configurável.
 - **RNF-SEG-003** — O sistema deve aplicar controle de acesso por perfil (RBAC), restringindo cada ação ao tipo de usuário correspondente (administrador, gestor de curso, professor, estudante).
 - **RNF-SEG-004** — Todas as comunicações entre cliente e servidor devem ser feitas via HTTPS/TLS.
-- **RNF-SEG-005** — O sistema deve registrar tentativas de login malsucedidas, com bloqueio temporário após um número definido de tentativas.
+- **RNF-SEG-005** — O sistema deve registrar tentativas de login malsucedidas e bloquear o RA por 15 minutos após 5 tentativas seguidas.
 
 ## Desempenho (DESEMP)
 
