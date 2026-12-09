@@ -88,11 +88,11 @@ Como administrador, quero cadastrar outros administradores
 para compartilhar a gestão do sistema com outras pessoas de confiança.
 
 ## Critérios de aceitação
-- [ ] RA (Registro Acadêmico) obrigatório e único
-- [ ] Nome, e-mail e senha obrigatórios
-- [ ] E-mail único
-- [ ] Usuário criado com papel `ADMIN` e status `ATIVO`
-- [ ] Exibir mensagem de sucesso
+- [x] RA (Registro Acadêmico) obrigatório e único
+- [x] Nome, e-mail e senha obrigatórios
+- [x] E-mail único
+- [x] Usuário criado com papel `ADMIN` e status `ATIVO`
+- [x] Exibir mensagem de sucesso
 
 ## Prioridade
 Média
@@ -102,12 +102,12 @@ Média
 - Regras de negócio: RN-CAD-001, RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** criar `RegisterAdminService` (reutiliza `RegisterUserRequest`)
-- [ ] **feat:** criar endpoint `POST /users/administradores`
-- [ ] **feat:** validar RA e e-mail únicos no service
-- [ ] **feat:** escrever testes unitários do `RegisterAdminService`
-- [ ] **feat:** escrever teste de integração do endpoint
-- [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
+- [x] **feat:** criar `RegisterAdminService` (reutiliza `RegisterUserRequest`)
+- [x] **feat:** criar endpoint `POST /users/administradores`
+- [x] **feat:** validar RA e e-mail únicos no service
+- [x] **feat:** escrever testes unitários do `RegisterAdminService`
+- [x] **feat:** escrever teste de integração do endpoint
+- [x] **docs:** documentar o endpoint no Swagger/OpenAPI
 
 ---
 
