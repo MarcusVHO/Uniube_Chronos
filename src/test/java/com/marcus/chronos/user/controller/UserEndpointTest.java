@@ -78,6 +78,22 @@ class UserEndpointTest {
     }
 
     @Test
+    void approvesPendingStudentOnlyOnce() throws Exception {
+        User student = repository.save(new User("UE-3", "Estudante", "pendente.edicao@teste.com", "hash",
+                UserRole.ESTUDANTE, UserStatus.PENDENTE));
+
+        mockMvc.perform(patch("/users/{id}/aprovar", student.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ATIVO"))
+                .andExpect(jsonPath("$.approvedAt").isNotEmpty())
+                .andExpect(jsonPath("$.approvedById").isEmpty());
+        mockMvc.perform(patch("/users/{id}/aprovar", student.getId()))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.mensagem").value("SITUACAO_INVALIDA"));
+        mockMvc.perform(patch("/users/{id}/aprovar", -1L)).andExpect(status().isNotFound());
+    }
+
+    @Test
     void returnsNotFoundForUnknownUser() throws Exception {
         update(-1L, "{\"name\":\"Nome\",\"email\":\"a@teste.com\"}").andExpect(status().isNotFound());
         mockMvc.perform(patch("/users/{id}/inativar", -1L)).andExpect(status().isNotFound());

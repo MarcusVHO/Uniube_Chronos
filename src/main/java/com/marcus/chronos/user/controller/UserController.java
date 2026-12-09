@@ -16,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import com.marcus.chronos.shared.response.PageResponse;
 import com.marcus.chronos.user.enums.UserRole;
 import com.marcus.chronos.user.enums.UserStatus;
+import com.marcus.chronos.user.service.ApproveUserRegistrationService;
 import com.marcus.chronos.user.service.FindUserService;
 import com.marcus.chronos.user.service.ListUsersService;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,6 +39,7 @@ public class UserController {
     private final UpdateUserService updateUserService;
     private final DeactivateUserService deactivateUserService;
     private final ReactivateUserService reactivateUserService;
+    private final ApproveUserRegistrationService approveUserRegistrationService;
 
     @Operation(summary = "Listar usuários",
             description = "Lista paginada e ordenada por nome. Ainda não exige autenticação.")
@@ -113,5 +115,21 @@ public class UserController {
     @PatchMapping("/{id}/reativar")
     public UserResponse reactivate(@PathVariable Long id) {
         return reactivateUserService.reactivate(id);
+    }
+
+    @Operation(summary = "Aprovar cadastro de estudante",
+            description = "Ainda não exige autenticação; quem aprovou só será gravado com o login.")
+    @ApiResponse(responseCode = "200", description = "Cadastro aprovado", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "REQUISICAO_INVALIDA",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "404", description = "USUARIO_NAO_ENCONTRADO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "409", description = "SITUACAO_INVALIDA",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "500", description = "ERRO_INTERNO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @PatchMapping("/{id}/aprovar")
+    public UserResponse approve(@PathVariable Long id) {
+        return approveUserRegistrationService.approve(id);
     }
 }

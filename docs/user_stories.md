@@ -149,10 +149,10 @@ Como administrador, quero aprovar o cadastro de um estudante
 para liberar o acesso dele ao sistema.
 
 ## Critérios de aceitação
-- [ ] Listar apenas usuários com status `PENDENTE`
-- [ ] Alterar status do usuário para `ATIVO`
+- [x] Listar apenas usuários com status `PENDENTE`
+- [x] Alterar status do usuário para `ATIVO`
 - [ ] Registrar quem aprovou e quando
-- [ ] Exibir mensagem de sucesso
+- [x] Exibir mensagem de sucesso
 
 ## Prioridade
 Alta
@@ -162,11 +162,11 @@ Alta
 - Regras de negócio: RN-CAD-002, RN-ACS-001, RN-ACS-005
 
 ## Tasks
-- [ ] **feat:** criar `ApproveUserRegistrationService`
-- [ ] **feat:** criar endpoint `GET /users?status=PENDENTE` (fila de aprovação)
-- [ ] **feat:** criar endpoint `PATCH /users/{id}/aprovar`
-- [ ] **feat:** escrever testes cobrindo a aprovação
-- [ ] **docs:** documentar os endpoints no Swagger/OpenAPI
+- [x] **feat:** criar `ApproveUserRegistrationService`
+- [x] **feat:** criar endpoint `GET /users?status=PENDENTE` (fila de aprovação)
+- [x] **feat:** criar endpoint `PATCH /users/{id}/aprovar`
+- [x] **feat:** escrever testes cobrindo a aprovação
+- [x] **docs:** documentar os endpoints no Swagger/OpenAPI
 
 ---
 
