@@ -9,3 +9,13 @@ spring:
 logging:
   level:
     root: WARN
+
+chronos:
+  security:
+    jwt:
+      secret: segredo-exclusivo-dos-testes-automatizados
+  admin:
+    ra: ""
+    name: ""
+    email: ""
+    password: ""

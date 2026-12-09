@@ -1,5 +1,6 @@
 package com.marcus.chronos.user.service;
 
+import com.marcus.chronos.shared.connector.PasswordHasher;
 import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.user.RaAlreadyRegisteredException;
 import com.marcus.chronos.user.dto.request.RegisterUserRequest;
@@ -22,11 +23,13 @@ import static org.mockito.Mockito.when;
 class UserRegistrarTest {
 
     private final UserRepository repository = mock(UserRepository.class);
-    private final UserRegister registrar = new UserRegister(repository, raw -> "hash:" + raw, new UserMapper());
+    private final PasswordHasher hasher = mock(PasswordHasher.class);
+    private final UserRegister registrar = new UserRegister(repository, hasher, new UserMapper());
     private final RegisterUserRequest request = new RegisterUserRequest(" 1234 ", " Ana ", "Ana@Teste.com", "senha-secreta");
 
     @Test
     void savesNormalizedUserWithHashedPassword() {
+        when(hasher.hash("senha-secreta")).thenReturn("hash:senha-secreta");
         when(repository.save(any(User.class))).thenAnswer(call -> call.getArgument(0));
 
         registrar.register(request, UserRole.DOCENTE, UserStatus.ATIVO);

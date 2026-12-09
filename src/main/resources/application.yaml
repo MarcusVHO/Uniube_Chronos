@@ -8,6 +8,17 @@ spring:
       ddl-auto: validate
     open-in-view: false
 
+chronos:
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+      expiration: ${JWT_EXPIRATION:1h}
+  admin:
+    ra: ${ADMIN_RA:}
+    name: ${ADMIN_NAME:}
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+
 springdoc:
   api-docs:
     enabled: false

@@ -36,3 +36,4 @@
 - **RN-ACS-003** — Administradores podem inativar e reativar usuários de qualquer perfil. Gestores de curso podem inativar e reativar apenas professores e estudantes.
 - **RN-ACS-004** — Professores e estudantes não podem editar, inativar nem reativar usuários.
 - **RN-ACS-005** — Apenas administradores podem aprovar o cadastro de estudantes.
+- **RN-ACS-006** — Um administrador não pode inativar a própria conta.

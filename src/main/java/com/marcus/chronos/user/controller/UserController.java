@@ -45,7 +45,7 @@ public class UserController {
     private final RejectUserRegistrationService rejectUserRegistrationService;
 
     @Operation(summary = "Listar usuários",
-            description = "Lista paginada e ordenada por nome. Ainda não exige autenticação.")
+            description = "Lista paginada e ordenada por nome. Administrador ou gestor.")
     @ApiResponse(responseCode = "200", description = "Página de usuários", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -62,7 +62,7 @@ public class UserController {
         return listUsersService.list(role, name, ra, status, page, size);
     }
 
-    @Operation(summary = "Consultar usuário", description = "Ainda não exige autenticação.")
+    @Operation(summary = "Consultar usuário", description = "Administrador ou gestor.")
     @ApiResponse(responseCode = "200", description = "Usuário encontrado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -75,7 +75,7 @@ public class UserController {
         return findUserService.find(id);
     }
 
-    @Operation(summary = "Editar usuário", description = "Ainda não exige autenticação.")
+    @Operation(summary = "Editar usuário", description = "Apenas administrador.")
     @ApiResponse(responseCode = "200", description = "Usuário atualizado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -90,7 +90,7 @@ public class UserController {
         return updateUserService.update(id, request);
     }
 
-    @Operation(summary = "Inativar usuário", description = "Ainda não exige autenticação.")
+    @Operation(summary = "Inativar usuário", description = "Administrador (menos a si mesmo) ou gestor (professor e estudante).")
     @ApiResponse(responseCode = "200", description = "Usuário inativado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -105,7 +105,7 @@ public class UserController {
         return deactivateUserService.deactivate(id);
     }
 
-    @Operation(summary = "Reativar usuário", description = "Ainda não exige autenticação.")
+    @Operation(summary = "Reativar usuário", description = "Administrador ou gestor (professor e estudante).")
     @ApiResponse(responseCode = "200", description = "Usuário reativado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -121,7 +121,7 @@ public class UserController {
     }
 
     @Operation(summary = "Aprovar cadastro de estudante",
-            description = "Ainda não exige autenticação; quem aprovou só será gravado com o login.")
+            description = "Apenas administrador. Grava quem aprovou.")
     @ApiResponse(responseCode = "200", description = "Cadastro aprovado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -136,7 +136,7 @@ public class UserController {
         return approveUserRegistrationService.approve(id);
     }
 
-    @Operation(summary = "Rejeitar cadastro de estudante", description = "Ainda não exige autenticação.")
+    @Operation(summary = "Rejeitar cadastro de estudante", description = "Apenas administrador.")
     @ApiResponse(responseCode = "200", description = "Cadastro rejeitado", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))

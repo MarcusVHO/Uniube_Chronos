@@ -27,7 +27,7 @@ public class ManagerController {
     private final RegisterManagerService registerManagerService;
 
     @Operation(summary = "Cadastrar gestor de curso",
-            description = "Cria um usuário GESTOR com status ATIVO. Ainda não exige autenticação.")
+            description = "Cria um usuário GESTOR com status ATIVO. Apenas administrador.")
     @ApiResponse(responseCode = "201", description = "Gestor cadastrado",
             content = @Content(schema = @Schema(implementation = UserResponse.class)))
     @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",

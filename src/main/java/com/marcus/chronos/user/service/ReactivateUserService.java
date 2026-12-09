@@ -17,10 +17,12 @@ public class ReactivateUserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final UserStatusPolicy userStatusPolicy;
 
     @Transactional
     public UserResponse reactivate(Long id) {
         User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
+        userStatusPolicy.requireCanChangeStatus(user);
         if (user.getStatus() != UserStatus.INATIVO) {
             throw new InvalidUserStatusException("Somente usuários inativos podem ser reativados");
         }

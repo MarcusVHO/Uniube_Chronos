@@ -17,10 +17,12 @@ public class DeactivateUserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final UserStatusPolicy userStatusPolicy;
 
     @Transactional
     public UserResponse deactivate(Long id) {
         User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
+        userStatusPolicy.requireCanChangeStatus(user);
         if (user.getStatus() != UserStatus.ATIVO) {
             throw new InvalidUserStatusException("Somente usuários ativos podem ser inativados");
         }

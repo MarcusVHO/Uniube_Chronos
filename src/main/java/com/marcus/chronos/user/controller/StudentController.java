@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -32,6 +33,7 @@ public class StudentController {
 
     @Operation(summary = "Solicitar cadastro de estudante",
             description = "Rota pública. O cadastro fica PENDENTE até ser aprovado.")
+    @SecurityRequirements
     @ApiResponse(responseCode = "201", description = "Solicitação registrada", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
@@ -45,7 +47,7 @@ public class StudentController {
         return requestStudentRegistrationService.request(request);
     }
 
-    @Operation(summary = "Aprovar cadastros em massa por RA", description = "Ainda não exige autenticação.")
+    @Operation(summary = "Aprovar cadastros em massa por RA", description = "Apenas administrador.")
     @ApiResponse(responseCode = "200", description = "Resumo da operação", useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))

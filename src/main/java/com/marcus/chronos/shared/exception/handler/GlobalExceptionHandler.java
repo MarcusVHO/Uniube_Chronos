@@ -5,6 +5,8 @@ import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.user.RaAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.user.UserNotFoundException;
 import com.marcus.chronos.shared.exception.user.InvalidUserStatusException;
+import com.marcus.chronos.shared.exception.auth.ForbiddenActionException;
+import com.marcus.chronos.shared.exception.auth.InvalidCredentialsException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -40,6 +42,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(InvalidUserStatusException.class)
     public ResponseEntity<Object> handleInvalidUserStatus(InvalidUserStatusException ex) {
         return error(HttpStatus.CONFLICT, "SITUACAO_INVALIDA", ex.getMessage());
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<Object> handleInvalidCredentials(InvalidCredentialsException ex) {
+        return error(HttpStatus.UNAUTHORIZED, "CREDENCIAIS_INVALIDAS", ex.getMessage());
+    }
+
+    @ExceptionHandler(ForbiddenActionException.class)
+    public ResponseEntity<Object> handleForbiddenAction(ForbiddenActionException ex) {
+        return error(HttpStatus.FORBIDDEN, "ACESSO_NEGADO", ex.getMessage());
     }
 
     @ExceptionHandler(Exception.class)

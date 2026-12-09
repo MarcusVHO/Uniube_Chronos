@@ -18,6 +18,7 @@
 
 - **DP-CONEC-001** — O acoplamento com bibliotecas e APIs externas deve ser limitado por meio de conectores (adapters/gateways), isolando o restante da aplicação de mudanças nessas dependências.
 - **DP-CONEC-002** — O hash de senhas é acessado pela interface `PasswordHasher`, em `shared/connector`, implementada com BCrypt por `BCryptPasswordHasher`.
+- **DP-CONEC-003** — A emissão de tokens e a identificação do usuário logado são acessadas pelas interfaces `TokenIssuer` e `CurrentUserProvider`, em `shared/connector`.
 
 ## Banco de Dados (BD)
 
@@ -41,3 +42,4 @@
 - **DP-API-001** — A API deve ser documentada com OpenAPI, por meio do springdoc (Swagger UI).
 - **DP-API-002** — O Swagger UI e o `/v3/api-docs` devem estar disponíveis apenas no perfil `dev`.
 - **DP-API-003** — Todo erro da API deve responder no formato `{ "mensagem", "descricao", "status" }`: `mensagem` é o código do erro (ex: `DADOS_INVALIDOS`), `descricao` é o texto legível (ex: "Campos inválidos") e `status` é o código HTTP. O tratamento é centralizado no `GlobalExceptionHandler`, em `shared/exception/handler`.
+- **DP-API-004** — A API é protegida por token JWT (HS256), sem sessão. As regras por rota ficam em `config/SecurityConfig`, e rota sem regra é bloqueada. A cada requisição, o perfil e a situação do usuário são lidos do banco.

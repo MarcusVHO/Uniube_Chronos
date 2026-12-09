@@ -27,7 +27,7 @@ public class ProfessorController {
     private final RegisterProfessorService registerProfessorService;
 
     @Operation(summary = "Cadastrar professor",
-            description = "Cria um usuário DOCENTE com status ATIVO. Ainda não exige autenticação.")
+            description = "Cria um usuário DOCENTE com status ATIVO. Apenas administrador.")
     @ApiResponse(responseCode = "201", description = "Professor cadastrado",
             content = @Content(schema = @Schema(implementation = UserResponse.class)))
     @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
