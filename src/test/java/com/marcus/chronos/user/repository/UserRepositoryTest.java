@@ -26,8 +26,7 @@ class UserRepositoryTest {
 
     @BeforeEach
     void setUp() {
-        student = new User("Estudante", "repo@teste.com", "hash", UserRole.ESTUDANTE, UserStatus.PENDENTE);
-        student.setRa("5199999");
+        student = new User("5199999", "Estudante", "repo@teste.com", "hash", UserRole.ESTUDANTE, UserStatus.PENDENTE);
         repository.saveAndFlush(student);
     }
 

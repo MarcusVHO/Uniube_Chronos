@@ -19,13 +19,12 @@ class UserMapperTest {
     @Test
     void mapsAllFields() {
         LocalDateTime date = LocalDateTime.of(2026, 1, 1, 10, 0);
-        User admin = new User("Admin", "admin@teste.com", "hash", UserRole.ADMIN, UserStatus.ATIVO);
+        User admin = new User("1000001", "Admin", "admin@teste.com", "hash", UserRole.ADMIN, UserStatus.ATIVO);
         ReflectionTestUtils.setField(admin, "id", 1L);
-        User student = new User("Estudante", "estudante@teste.com", "hash", UserRole.ESTUDANTE, UserStatus.REJEITADO);
+        User student = new User("5100000", "Estudante", "estudante@teste.com", "hash", UserRole.ESTUDANTE, UserStatus.REJEITADO);
         ReflectionTestUtils.setField(student, "id", 2L);
         ReflectionTestUtils.setField(student, "createdAt", date);
         ReflectionTestUtils.setField(student, "updatedAt", date);
-        student.setRa("5100000");
         student.setApprovedBy(admin);
         student.setApprovedAt(date);
         student.setRejectionReason("RA inválido");
@@ -38,7 +37,7 @@ class UserMapperTest {
 
     @Test
     void mapsUserWithoutApprover() {
-        User user = new User("Estudante", "estudante@teste.com", "hash", UserRole.ESTUDANTE, UserStatus.PENDENTE);
+        User user = new User("5100001", "Estudante", "estudante@teste.com", "hash", UserRole.ESTUDANTE, UserStatus.PENDENTE);
 
         assertNull(mapper.toResponse(user).approvedById());
     }

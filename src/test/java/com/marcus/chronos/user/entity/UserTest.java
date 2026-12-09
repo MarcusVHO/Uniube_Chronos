@@ -24,11 +24,10 @@ class UserTest {
 
     @Test
     void persistsAndReadsAllFields() {
-        User admin = new User("Admin", "admin@teste.com", "hash", UserRole.ADMIN, UserStatus.ATIVO);
+        User admin = new User("1000001", "Admin", "admin@teste.com", "hash", UserRole.ADMIN, UserStatus.ATIVO);
         entityManager.persist(admin);
 
-        User student = new User("Estudante", "estudante@teste.com", "hash", UserRole.ESTUDANTE, UserStatus.REJEITADO);
-        student.setRa("5100000");
+        User student = new User("5100000", "Estudante", "estudante@teste.com", "hash", UserRole.ESTUDANTE, UserStatus.REJEITADO);
         student.setApprovedBy(admin);
         student.setApprovedAt(LocalDateTime.of(2026, 1, 1, 10, 0));
         student.setRejectionReason("RA inválido");
