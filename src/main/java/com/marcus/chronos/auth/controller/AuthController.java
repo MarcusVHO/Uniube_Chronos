@@ -1,6 +1,10 @@
 package com.marcus.chronos.auth.controller;
 
 import com.marcus.chronos.auth.dto.request.LoginRequest;
+import com.marcus.chronos.auth.dto.request.PasswordResetRequest;
+import com.marcus.chronos.auth.dto.request.ResetPasswordRequest;
+import com.marcus.chronos.auth.service.RequestPasswordResetService;
+import com.marcus.chronos.auth.service.ResetPasswordService;
 import com.marcus.chronos.auth.dto.response.TokenResponse;
 import com.marcus.chronos.auth.service.LoginService;
 import com.marcus.chronos.shared.exception.response.ErrorResponse;
@@ -28,11 +32,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
-@Tag(name = "Autenticação", description = "Login, renovação de token e logout")
+@Tag(name = "Autenticação", description = "Login, renovação de token, logout e redefinição de senha")
 public class AuthController {
 
     private final LoginService loginService;
     private final SessionService sessionService;
+    private final RequestPasswordResetService requestPasswordResetService;
+    private final ResetPasswordService resetPasswordService;
 
     @Operation(summary = "Entrar", description = "Rota pública. Apenas usuários ATIVOS recebem o token.")
     @SecurityRequirements
@@ -74,5 +80,33 @@ public class AuthController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void logout(@AuthenticationPrincipal Jwt jwt) {
         sessionService.close(UUID.fromString(jwt.getClaimAsString(TokenIssuer.SESSION_CLAIM)));
+    }
+
+    @Operation(summary = "Solicitar redefinição de senha",
+            description = "Rota pública. Envia o link ao e-mail cadastrado de um usuário ATIVO. A resposta é a mesma exista o RA ou não.")
+    @SecurityRequirements
+    @ApiResponse(responseCode = "204", description = "Pedido recebido")
+    @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "500", description = "ERRO_INTERNO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @PostMapping("/senha/solicitar")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void requestPasswordReset(@Valid @RequestBody PasswordResetRequest request) {
+        requestPasswordResetService.request(request.ra());
+    }
+
+    @Operation(summary = "Redefinir senha",
+            description = "Rota pública. O token é de uso único; a redefinição encerra todas as sessões do usuário.")
+    @SecurityRequirements
+    @ApiResponse(responseCode = "204", description = "Senha redefinida")
+    @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS, REQUISICAO_INVALIDA ou TOKEN_REDEFINICAO_INVALIDO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "500", description = "ERRO_INTERNO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @PostMapping("/senha/redefinir")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        resetPasswordService.reset(request.token(), request.newPassword());
     }
 }

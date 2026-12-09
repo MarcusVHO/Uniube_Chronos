@@ -7,6 +7,7 @@ import com.marcus.chronos.shared.exception.user.UserNotFoundException;
 import com.marcus.chronos.shared.exception.user.InvalidUserStatusException;
 import com.marcus.chronos.shared.exception.auth.ForbiddenActionException;
 import com.marcus.chronos.shared.exception.auth.InvalidCredentialsException;
+import com.marcus.chronos.shared.exception.auth.InvalidPasswordResetTokenException;
 import com.marcus.chronos.shared.exception.auth.InvalidRefreshTokenException;
 import com.marcus.chronos.shared.exception.auth.LoginBlockedException;
 import lombok.extern.slf4j.Slf4j;
@@ -59,6 +60,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(InvalidRefreshTokenException.class)
     public ResponseEntity<Object> handleInvalidRefreshToken(InvalidRefreshTokenException ex) {
         return error(HttpStatus.UNAUTHORIZED, "REFRESH_TOKEN_INVALIDO", ex.getMessage());
+    }
+
+    @ExceptionHandler(InvalidPasswordResetTokenException.class)
+    public ResponseEntity<Object> handleInvalidPasswordResetToken(InvalidPasswordResetTokenException ex) {
+        return error(HttpStatus.BAD_REQUEST, "TOKEN_REDEFINICAO_INVALIDO", ex.getMessage());
     }
 
     @ExceptionHandler(LoginBlockedException.class)
