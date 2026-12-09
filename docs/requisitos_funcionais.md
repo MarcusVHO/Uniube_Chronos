@@ -27,6 +27,12 @@
 - **RF-CAD-016** — O sistema deve permitir que o estudante cancele/remova o acompanhamento de uma disciplina.
 - **RF-CAD-017** — O sistema deve permitir que professores cadastrem estudantes em massa em suas disciplinas/turmas, por meio de uma lista de RA (Registro Acadêmico), sem necessidade de aprovação por parte do estudante.
 
+## Consulta (CON)
+
+- **RF-CON-001** — O sistema deve permitir que administradores listem os usuários por perfil (professores, gestores, administradores e estudantes), com paginação.
+- **RF-CON-002** — O sistema deve permitir que administradores filtrem a listagem de usuários por nome, RA e situação do cadastro.
+- **RF-CON-003** — O sistema deve permitir que administradores consultem os dados de um usuário específico, sem exibir a senha.
+
 ## Aprovação (APR)
 
 - **RF-APR-001** — O sistema deve permitir que administradores aprovem as solicitações de cadastro realizadas pelos estudantes.

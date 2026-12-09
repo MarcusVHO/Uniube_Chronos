@@ -13,7 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = "springdoc.api-docs.enabled=true")
 @ActiveProfiles("test")
-class UserApiDocsTest {
+class ProfessorApiDocsTest {
 
     @Autowired
     private WebApplicationContext context;

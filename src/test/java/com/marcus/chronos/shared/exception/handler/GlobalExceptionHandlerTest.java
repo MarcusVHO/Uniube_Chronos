@@ -1,8 +1,8 @@
 package com.marcus.chronos.shared.exception.handler;
 
-import com.marcus.chronos.shared.exception.user.EmailJaCadastradoException;
-import com.marcus.chronos.shared.exception.user.RaJaCadastradoException;
-import com.marcus.chronos.shared.exception.user.UsuarioNaoEncontradoException;
+import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;
+import com.marcus.chronos.shared.exception.user.RaAlreadyRegisteredException;
+import com.marcus.chronos.shared.exception.user.UserNotFoundException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.junit.jupiter.api.Test;
@@ -67,21 +67,21 @@ class GlobalExceptionHandlerTest {
 
         @GetMapping("/email")
         void email() {
-            throw new EmailJaCadastradoException();
+            throw new EmailAlreadyRegisteredException();
         }
 
         @GetMapping("/ra")
         void ra() {
-            throw new RaJaCadastradoException();
+            throw new RaAlreadyRegisteredException();
         }
 
         @GetMapping("/usuario")
-        void usuario() {
-            throw new UsuarioNaoEncontradoException(1L);
+        void userNotFound() {
+            throw new UserNotFoundException(1L);
         }
 
         @GetMapping("/erro")
-        void erro() {
+        void unexpectedError() {
             throw new IllegalStateException("detalhe interno");
         }
 

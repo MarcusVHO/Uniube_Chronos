@@ -1,8 +1,8 @@
 package com.marcus.chronos.user.service;
 
 import com.marcus.chronos.shared.connector.PasswordHasher;
-import com.marcus.chronos.shared.exception.user.EmailJaCadastradoException;
-import com.marcus.chronos.shared.exception.user.RaJaCadastradoException;
+import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;
+import com.marcus.chronos.shared.exception.user.RaAlreadyRegisteredException;
 import com.marcus.chronos.user.dto.request.RegisterUserRequest;
 import com.marcus.chronos.user.dto.response.UserResponse;
 import com.marcus.chronos.user.entity.User;
@@ -29,11 +29,11 @@ public class UserRegister {
     public UserResponse register(RegisterUserRequest request, UserRole role, UserStatus status) {
         String ra = request.ra().strip();
         if (userRepository.existsByRa(ra)) {
-            throw new RaJaCadastradoException();
+            throw new RaAlreadyRegisteredException();
         }
         String email = request.email().toLowerCase(Locale.ROOT);
         if (userRepository.existsByEmail(email)) {
-            throw new EmailJaCadastradoException();
+            throw new EmailAlreadyRegisteredException();
         }
         User user = new User(ra, request.name().strip(), email, passwordHasher.hash(request.password()), role, status);
         return userMapper.toResponse(userRepository.save(user));

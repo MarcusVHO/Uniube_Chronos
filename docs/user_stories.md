@@ -14,7 +14,7 @@
 - [ ] **feat:** criar `UserMapper` (entidade → `UserResponse`)
 - [ ] **build:** adicionar dependência de segurança ao `pom.xml` para hashing de senha (ex: `spring-boot-starter-security`, que já traz `BCryptPasswordEncoder`)
 - [ ] **feat:** configurar bean de `PasswordEncoder` (BCrypt) e aplicar no fluxo de cadastro (ver RNF-SEG-001)
-- [ ] **feat:** criar exceções do módulo em `shared/exception` (`EmailJaCadastradoException`, `RaJaCadastradoException`, `UsuarioNaoEncontradoException`)
+- [ ] **feat:** criar exceções do módulo em `shared/exception` (`EmailAlreadyRegisteredException`, `RaAlreadyRegisteredException`, `UserNotFoundException`)
 
 ---
 
@@ -304,6 +304,33 @@ Baixa
 - [ ] **feat:** criar endpoint `PATCH /users/{id}/reativar`
 - [ ] **feat:** escrever testes cobrindo a transição de `INATIVO` para `ATIVO`
 - [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
+
+---
+
+### Consultar professores
+
+## User Story
+Como administrador, quero consultar os professores cadastrados
+para encontrar e conferir os dados de cada um.
+
+## Critérios de aceitação
+- [x] Lista paginada e ordenada por nome (20 por página, máximo 100)
+- [x] Filtros opcionais e combináveis por nome, RA e situação
+- [x] Consulta de um professor por id, com erro 404 se não existir ou não for professor
+- [x] A senha nunca é exibida
+
+## Prioridade
+Alta
+
+## Rastreabilidade
+- Requisitos: RF-CON-001, RF-CON-002, RF-CON-003
+- Regras de negócio: RN-ACS-001 *(pendente até existir autenticação)*
+
+## Tasks
+- [x] **feat:** criar `ListUsersService` e `FindUserService`
+- [x] **feat:** criar endpoints `GET /users/professores` e `GET /users/professores/{id}`
+- [x] **feat:** escrever testes das consultas
+- [x] **docs:** documentar os endpoints no Swagger/OpenAPI
 
 ---
 

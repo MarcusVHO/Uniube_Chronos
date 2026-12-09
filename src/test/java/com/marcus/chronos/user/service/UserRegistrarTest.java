@@ -1,7 +1,7 @@
 package com.marcus.chronos.user.service;
 
-import com.marcus.chronos.shared.exception.user.EmailJaCadastradoException;
-import com.marcus.chronos.shared.exception.user.RaJaCadastradoException;
+import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;
+import com.marcus.chronos.shared.exception.user.RaAlreadyRegisteredException;
 import com.marcus.chronos.user.dto.request.RegisterUserRequest;
 import com.marcus.chronos.user.entity.User;
 import com.marcus.chronos.user.enums.UserRole;
@@ -45,7 +45,7 @@ class UserRegistrarTest {
     void rejectsDuplicatedRa() {
         when(repository.existsByRa("1234")).thenReturn(true);
 
-        assertThrows(RaJaCadastradoException.class,
+        assertThrows(RaAlreadyRegisteredException.class,
                 () -> registrar.register(request, UserRole.DOCENTE, UserStatus.ATIVO));
         verify(repository, never()).save(any());
     }
@@ -54,7 +54,7 @@ class UserRegistrarTest {
     void rejectsDuplicatedEmail() {
         when(repository.existsByEmail("ana@teste.com")).thenReturn(true);
 
-        assertThrows(EmailJaCadastradoException.class,
+        assertThrows(EmailAlreadyRegisteredException.class,
                 () -> registrar.register(request, UserRole.DOCENTE, UserStatus.ATIVO));
         verify(repository, never()).save(any());
     }
