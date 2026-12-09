@@ -47,7 +47,8 @@ class ApproveUserRegistrationServiceTest {
     }
 
     private ApproveUserRegistrationService service(Optional<Long> currentUserId) {
-        return new ApproveUserRegistrationService(repository, new UserMapper(), () -> currentUserId);
+        return new ApproveUserRegistrationService(repository, new UserMapper(),
+                new StudentApprover(repository, () -> currentUserId));
     }
 
     private User user(UserRole role, UserStatus status) {

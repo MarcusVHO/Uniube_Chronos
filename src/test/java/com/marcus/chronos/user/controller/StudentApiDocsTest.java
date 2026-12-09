@@ -25,6 +25,7 @@ class StudentApiDocsTest {
         MockMvcBuilders.webAppContextSetup(context).build()
                 .perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paths['/users/estudantes/aprovacao-em-massa'].post.responses['200']").exists())
                 .andExpect(jsonPath(responses + "['201']").exists())
                 .andExpect(jsonPath(responses + "['400']").exists())
                 .andExpect(jsonPath(responses + "['409']").exists())
