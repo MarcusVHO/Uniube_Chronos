@@ -1,6 +1,5 @@
 package com.marcus.chronos.user.service;
 
-import com.marcus.chronos.shared.connector.CurrentUserProvider;
 import com.marcus.chronos.shared.exception.user.InvalidUserStatusException;
 import com.marcus.chronos.shared.exception.user.UserNotFoundException;
 import com.marcus.chronos.user.dto.response.UserResponse;
@@ -13,15 +12,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
-
 @Service
 @RequiredArgsConstructor
 public class ApproveUserRegistrationService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
-    private final CurrentUserProvider currentUserProvider;
+    private final StudentApprover studentApprover;
 
     @Transactional
     public UserResponse approve(Long id) {
@@ -29,10 +26,7 @@ public class ApproveUserRegistrationService {
         if (user.getRole() != UserRole.ESTUDANTE || user.getStatus() != UserStatus.PENDENTE) {
             throw new InvalidUserStatusException("Somente estudantes pendentes podem ser aprovados");
         }
-        user.setStatus(UserStatus.ATIVO);
-        user.setApprovedAt(LocalDateTime.now());
-        currentUserProvider.currentUserId()
-                .ifPresent(approverId -> user.setApprovedBy(userRepository.getReferenceById(approverId)));
+        studentApprover.approve(user);
         return userMapper.toResponse(userRepository.saveAndFlush(user));
     }
 }

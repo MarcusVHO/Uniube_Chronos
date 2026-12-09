@@ -56,7 +56,7 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 
 ## 7. Demonstração do MVP
 
-- [ ] Software em funcionamento — primeira funcionalidade implementada (cadastro de professores, gestores e administradores, solicitação e aprovação de cadastro de estudante, consulta, edição, inativação e reativação de usuários), ainda sem autenticação
+- [ ] Software em funcionamento — primeira funcionalidade implementada (cadastro de professores, gestores e administradores, solicitação, aprovação (individual e em massa) e rejeição de cadastro de estudante, consulta, edição, inativação e reativação de usuários), ainda sem autenticação
 - [ ] Principais funcionalidades demonstráveis — pendente
 - [x] Rastreabilidade requisito → implementação — `docs/requisitos_funcionais.md` já numerado (`RF-GRUPO-NNN`), pronto para ser usado como referência quando as funcionalidades forem implementadas
 - [x] Limitações e melhorias futuras identificadas — seção "Backlog" em `docs/requisitos_funcionais.md` e "Roadmap" no `README.md`
@@ -84,7 +84,7 @@ Baseado no enunciado *"Trabalho Final – Desenvolvimento e Apresentação de um
 | Infraestrutura (Docker, PostgreSQL, Spring Boot, OpenAPI) | ✅ Configurada |
 | Estrutura de módulos (pastas por tipo) | ✅ Criada; módulo `user` em implementação, demais vazios |
 | User Stories (módulo Usuário) | ✅ Criadas em `docs/user_stories.md`, com tasks técnicas sugeridas |
-| Implementação de regras de negócio/endpoints | 🟡 Iniciada (cadastro de professores, gestores e administradores, solicitação e aprovação de cadastro de estudante, consulta, edição, inativação e reativação de usuários); demais pendentes |
+| Implementação de regras de negócio/endpoints | 🟡 Iniciada (cadastro de professores, gestores e administradores, solicitação, aprovação (individual e em massa) e rejeição de cadastro de estudante, consulta, edição, inativação e reativação de usuários); demais pendentes |
 | Autenticação (JWT) | ❌ Pendente |
 | Testes automatizados | 🟡 Unitários e de integração no módulo `user` |
 | Protótipos de tela / diagramas UML | ❌ Pendente |

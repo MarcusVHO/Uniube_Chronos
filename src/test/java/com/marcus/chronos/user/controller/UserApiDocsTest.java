@@ -25,6 +25,7 @@ class UserApiDocsTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.paths['/users'].get.responses['200']").exists())
                 .andExpect(jsonPath("$.paths['/users/{id}'].get.responses['404']").exists())
-                .andExpect(jsonPath("$.paths['/users/{id}/aprovar'].patch.responses['409']").exists());
+                .andExpect(jsonPath("$.paths['/users/{id}/aprovar'].patch.responses['409']").exists())
+                .andExpect(jsonPath("$.paths['/users/{id}/rejeitar'].patch.responses['400']").exists());
     }
 }

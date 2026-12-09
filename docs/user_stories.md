@@ -177,10 +177,10 @@ Como administrador, quero rejeitar o cadastro de um estudante, informando o moti
 para impedir o acesso de cadastros inválidos ou duplicados.
 
 ## Critérios de aceitação
-- [ ] Justificativa obrigatória ao rejeitar
-- [ ] Alterar status do usuário para `REJEITADO`
+- [x] Justificativa obrigatória ao rejeitar
+- [x] Alterar status do usuário para `REJEITADO`
 - [ ] Usuário rejeitado não deve conseguir autenticar
-- [ ] Exibir mensagem de sucesso
+- [x] Exibir mensagem de sucesso
 
 ## Prioridade
 Média
@@ -190,11 +190,11 @@ Média
 - Regras de negócio: RN-APR-001
 
 ## Tasks
-- [ ] **feat:** criar `RejectUserRequest` (`rejectionReason`)
-- [ ] **feat:** criar `RejectUserRegistrationService`
-- [ ] **feat:** criar endpoint `PATCH /users/{id}/rejeitar`
-- [ ] **feat:** escrever testes cobrindo rejeição com e sem justificativa
-- [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
+- [x] **feat:** criar `RejectUserRequest` (`rejectionReason`)
+- [x] **feat:** criar `RejectUserRegistrationService`
+- [x] **feat:** criar endpoint `PATCH /users/{id}/rejeitar`
+- [x] **feat:** escrever testes cobrindo rejeição com e sem justificativa
+- [x] **docs:** documentar o endpoint no Swagger/OpenAPI
 
 ---
 
@@ -205,10 +205,10 @@ Como administrador, quero aprovar o cadastro de vários estudantes de uma vez, p
 para agilizar o processo em turmas grandes.
 
 ## Critérios de aceitação
-- [ ] Aceitar uma lista de RAs como entrada
-- [ ] Aprovar apenas os cadastros com status `PENDENTE` encontrados
-- [ ] Retornar um resumo de quantos foram aprovados e quais RAs não foram encontrados ou já estavam em outro status
-- [ ] Exibir mensagem de sucesso com o resumo da operação
+- [x] Aceitar uma lista de RAs como entrada
+- [x] Aprovar apenas os cadastros com status `PENDENTE` encontrados
+- [x] Retornar um resumo de quantos foram aprovados e quais RAs não foram encontrados ou já estavam em outro status
+- [x] Exibir mensagem de sucesso com o resumo da operação
 
 ## Prioridade
 Baixa
@@ -218,12 +218,12 @@ Baixa
 - Regras de negócio: RN-CAD-002, RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** criar `BulkApproveUserRequest` (lista de RAs)
-- [ ] **feat:** criar `BulkApproveUserResponse` (resumo: aprovados, não encontrados, já processados)
-- [ ] **feat:** criar `BulkApproveStudentRegistrationService`
-- [ ] **feat:** criar endpoint `POST /users/estudantes/aprovacao-em-massa`
-- [ ] **feat:** escrever testes cobrindo lista mista (RAs válidos e inválidos)
-- [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
+- [x] **feat:** criar `BulkApproveUserRequest` (lista de RAs)
+- [x] **feat:** criar `BulkApproveUserResponse` (resumo: aprovados, não encontrados, já processados)
+- [x] **feat:** criar `BulkApproveStudentRegistrationService`
+- [x] **feat:** criar endpoint `POST /users/estudantes/aprovacao-em-massa`
+- [x] **feat:** escrever testes cobrindo lista mista (RAs válidos e inválidos)
+- [x] **docs:** documentar o endpoint no Swagger/OpenAPI
 
 ---
 

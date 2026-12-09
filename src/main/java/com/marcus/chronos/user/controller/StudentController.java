@@ -1,8 +1,11 @@
 package com.marcus.chronos.user.controller;
 
 import com.marcus.chronos.shared.exception.response.ErrorResponse;
+import com.marcus.chronos.user.dto.request.BulkApproveUserRequest;
 import com.marcus.chronos.user.dto.request.RegisterUserRequest;
+import com.marcus.chronos.user.dto.response.BulkApproveUserResponse;
 import com.marcus.chronos.user.dto.response.RegistrationRequestResponse;
+import com.marcus.chronos.user.service.BulkApproveStudentRegistrationService;
 import com.marcus.chronos.user.service.RequestStudentRegistrationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -21,10 +24,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/users/estudantes")
 @RequiredArgsConstructor
-@Tag(name = "Estudantes", description = "Solicitação de cadastro de estudantes")
+@Tag(name = "Estudantes", description = "Solicitação e aprovação em massa de cadastros de estudantes")
 public class StudentController {
 
     private final RequestStudentRegistrationService requestStudentRegistrationService;
+    private final BulkApproveStudentRegistrationService bulkApproveStudentRegistrationService;
 
     @Operation(summary = "Solicitar cadastro de estudante",
             description = "Rota pública. O cadastro fica PENDENTE até ser aprovado.")
@@ -39,5 +43,16 @@ public class StudentController {
     @ResponseStatus(HttpStatus.CREATED)
     public RegistrationRequestResponse requestRegistration(@Valid @RequestBody RegisterUserRequest request) {
         return requestStudentRegistrationService.request(request);
+    }
+
+    @Operation(summary = "Aprovar cadastros em massa por RA", description = "Ainda não exige autenticação.")
+    @ApiResponse(responseCode = "200", description = "Resumo da operação", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "DADOS_INVALIDOS ou REQUISICAO_INVALIDA",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "500", description = "ERRO_INTERNO",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @PostMapping("/aprovacao-em-massa")
+    public BulkApproveUserResponse bulkApprove(@Valid @RequestBody BulkApproveUserRequest request) {
+        return bulkApproveStudentRegistrationService.approve(request);
     }
 }
