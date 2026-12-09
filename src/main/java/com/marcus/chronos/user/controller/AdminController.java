@@ -3,7 +3,7 @@ package com.marcus.chronos.user.controller;
 import com.marcus.chronos.shared.exception.response.ErrorResponse;
 import com.marcus.chronos.user.dto.request.RegisterUserRequest;
 import com.marcus.chronos.user.dto.response.UserResponse;
-import com.marcus.chronos.user.service.RegisterAdminService;
+import com.marcus.chronos.user.service.registration.RegisterAdminService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;

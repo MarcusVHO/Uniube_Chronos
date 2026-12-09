@@ -1,4 +1,4 @@
-package com.marcus.chronos.user.service;
+package com.marcus.chronos.user.service.status;
 
 import com.marcus.chronos.shared.connector.CurrentUserProvider;
 import com.marcus.chronos.shared.exception.auth.ForbiddenActionException;

@@ -1,4 +1,4 @@
-package com.marcus.chronos.user.service;
+package com.marcus.chronos.user.service.approval;
 
 import com.marcus.chronos.shared.exception.user.InvalidUserStatusException;
 import com.marcus.chronos.shared.exception.user.UserNotFoundException;

@@ -1,4 +1,4 @@
-package com.marcus.chronos.user.service;
+package com.marcus.chronos.user.service.approval;
 
 import com.marcus.chronos.user.dto.request.BulkApproveUserRequest;
 import com.marcus.chronos.user.dto.response.BulkApproveUserResponse;

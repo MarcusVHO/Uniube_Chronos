@@ -1,33 +1,32 @@
-package com.marcus.chronos.user.service;
+package com.marcus.chronos.user.service.approval;
 
-import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;
+import com.marcus.chronos.shared.exception.user.InvalidUserStatusException;
 import com.marcus.chronos.shared.exception.user.UserNotFoundException;
-import com.marcus.chronos.user.dto.request.UpdateUserRequest;
 import com.marcus.chronos.user.dto.response.UserResponse;
 import com.marcus.chronos.user.entity.User;
+import com.marcus.chronos.user.enums.UserRole;
+import com.marcus.chronos.user.enums.UserStatus;
 import com.marcus.chronos.user.mapper.UserMapper;
 import com.marcus.chronos.user.repository.UserRepository;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-public class UpdateUserService {
+public class ApproveUserRegistrationService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final StudentApprover studentApprover;
 
     @Transactional
-    public UserResponse update(Long id, UpdateUserRequest request) {
+    public UserResponse approve(Long id) {
         User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
-        String email = request.email().toLowerCase(Locale.ROOT);
-        if (!email.equals(user.getEmail()) && userRepository.existsByEmail(email)) {
-            throw new EmailAlreadyRegisteredException();
+        if (user.getRole() != UserRole.ESTUDANTE || user.getStatus() != UserStatus.PENDENTE) {
+            throw new InvalidUserStatusException("Somente estudantes pendentes podem ser aprovados");
         }
-        user.setName(request.name().strip());
-        user.setEmail(email);
+        studentApprover.approve(user);
         return userMapper.toResponse(userRepository.saveAndFlush(user));
     }
 }

@@ -1,4 +1,4 @@
-package com.marcus.chronos.user.service;
+package com.marcus.chronos.user.service.profile;
 
 import com.marcus.chronos.shared.exception.user.UserNotFoundException;
 import com.marcus.chronos.user.mapper.UserMapper;

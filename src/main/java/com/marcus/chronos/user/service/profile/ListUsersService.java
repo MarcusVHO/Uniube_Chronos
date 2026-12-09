@@ -1,4 +1,4 @@
-package com.marcus.chronos.user.service;
+package com.marcus.chronos.user.service.profile;
 
 import com.marcus.chronos.shared.response.PageResponse;
 import com.marcus.chronos.user.dto.response.UserResponse;

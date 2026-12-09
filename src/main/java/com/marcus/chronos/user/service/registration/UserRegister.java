@@ -1,4 +1,4 @@
-package com.marcus.chronos.user.service;
+package com.marcus.chronos.user.service.registration;
 
 import com.marcus.chronos.shared.connector.PasswordHasher;
 import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;

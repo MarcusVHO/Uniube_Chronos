@@ -1,4 +1,4 @@
-package com.marcus.chronos.user.service;
+package com.marcus.chronos.user.service.registration;
 
 import com.marcus.chronos.shared.connector.PasswordHasher;
 import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;
@@ -20,7 +20,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-class UserRegistrarTest {
+class UserRegisterTest {
 
     private final UserRepository repository = mock(UserRepository.class);
     private final PasswordHasher hasher = mock(PasswordHasher.class);

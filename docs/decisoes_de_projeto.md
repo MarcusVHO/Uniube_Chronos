@@ -13,6 +13,7 @@
 - **DP-MOD-005** — Deve haver mappers dedicados para conversão entre entidades e DTOs.
 - **DP-MOD-006** — Os módulos de domínio são `user`, `auth`, `academic`, `enrollment` e `calendar`. O módulo `auth` contém apenas `controller`, `service`, `dto`, `entity` e `repository`. Código comum fica em `shared` e configurações em `config`.
 - **DP-MOD-007** — Os controllers do módulo `user` são divididos por perfil (ex: `ProfessorController` em `/users/professores`). Consultas e ações comuns a todos os perfis ficam no `UserController`.
+- **DP-MOD-008** — Quando a pasta `service` de um módulo crescer, as classes são agrupadas em subpastas por assunto (no `user`: `registration`, `approval`, `status` e `profile`).
 
 ## Conectores e Integrações Externas (CONEC)
 

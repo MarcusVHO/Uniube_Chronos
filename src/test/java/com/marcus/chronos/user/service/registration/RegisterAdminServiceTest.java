@@ -1,4 +1,4 @@
-package com.marcus.chronos.user.service;
+package com.marcus.chronos.user.service.registration;
 
 import com.marcus.chronos.user.dto.request.RegisterUserRequest;
 import com.marcus.chronos.user.enums.UserRole;
@@ -8,15 +8,15 @@ import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
-class RegisterManagerServiceTest {
+class RegisterAdminServiceTest {
 
     @Test
-    void registersActiveManager() {
+    void registersActiveAdmin() {
         UserRegister registrar = mock(UserRegister.class);
         RegisterUserRequest request = new RegisterUserRequest("1234", "Ana", "ana@teste.com", "senha-secreta");
 
-        new RegisterManagerService(registrar).register(request);
+        new RegisterAdminService(registrar).register(request);
 
-        verify(registrar).register(request, UserRole.GESTOR, UserStatus.ATIVO);
+        verify(registrar).register(request, UserRole.ADMIN, UserStatus.ATIVO);
     }
 }

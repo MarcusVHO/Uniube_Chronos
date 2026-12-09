@@ -8,7 +8,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import com.marcus.chronos.user.dto.request.RegisterUserRequest;
 import com.marcus.chronos.user.dto.response.UserResponse;
-import com.marcus.chronos.user.service.RegisterProfessorService;
+import com.marcus.chronos.user.service.registration.RegisterProfessorService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
