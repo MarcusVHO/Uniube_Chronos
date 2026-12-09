@@ -57,12 +57,12 @@ Como administrador, quero cadastrar gestores de curso
 para que eles possam gerenciar feriados, eventos e palestras do curso.
 
 ## Critérios de aceitação
-- [ ] RA (Registro Acadêmico) obrigatório e único
-- [ ] Nome obrigatório
-- [ ] E-mail obrigatório, em formato válido e único
-- [ ] Senha obrigatória
-- [ ] Usuário criado com papel `GESTOR` e status `ATIVO`
-- [ ] Exibir mensagem de sucesso
+- [x] RA (Registro Acadêmico) obrigatório e único
+- [x] Nome obrigatório
+- [x] E-mail obrigatório, em formato válido e único
+- [x] Senha obrigatória
+- [x] Usuário criado com papel `GESTOR` e status `ATIVO`
+- [x] Exibir mensagem de sucesso
 
 ## Prioridade
 Alta
@@ -72,12 +72,12 @@ Alta
 - Regras de negócio: RN-CAD-001, RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** criar `RegisterManagerService` (reutiliza `RegisterUserRequest`)
-- [ ] **feat:** criar endpoint `POST /users/gestores`
-- [ ] **feat:** validar RA e e-mail únicos no service
-- [ ] **feat:** escrever testes unitários do `RegisterManagerService`
-- [ ] **feat:** escrever teste de integração do endpoint
-- [ ] **docs:** documentar o endpoint no Swagger/OpenAPI
+- [x] **feat:** criar `RegisterManagerService` (reutiliza `RegisterUserRequest`)
+- [x] **feat:** criar endpoint `POST /users/gestores`
+- [x] **feat:** validar RA e e-mail únicos no service
+- [x] **feat:** escrever testes unitários do `RegisterManagerService`
+- [x] **feat:** escrever teste de integração do endpoint
+- [x] **docs:** documentar o endpoint no Swagger/OpenAPI
 
 ---
 
