@@ -4,8 +4,10 @@ import com.marcus.chronos.shared.exception.response.ErrorResponse;
 import com.marcus.chronos.shared.exception.academic.CampusAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.academic.CampusNotFoundException;
 import com.marcus.chronos.shared.exception.academic.DisciplineAlreadyRegisteredException;
+import com.marcus.chronos.shared.exception.academic.DisciplineNotFoundException;
 import com.marcus.chronos.shared.exception.academic.CityAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.academic.CityNotFoundException;
+import com.marcus.chronos.shared.exception.academic.SchoolClassAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.academic.SubjectAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.academic.SubjectNotFoundException;
 import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;
@@ -77,6 +79,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(DisciplineAlreadyRegisteredException.class)
     public ResponseEntity<Object> handleDisciplineAlreadyRegistered(DisciplineAlreadyRegisteredException ex) {
         return error(HttpStatus.CONFLICT, "DISCIPLINA_JA_CADASTRADA", ex.getMessage());
+    }
+
+    @ExceptionHandler(DisciplineNotFoundException.class)
+    public ResponseEntity<Object> handleDisciplineNotFound(DisciplineNotFoundException ex) {
+        return error(HttpStatus.NOT_FOUND, "DISCIPLINA_NAO_ENCONTRADA", ex.getMessage());
+    }
+
+    @ExceptionHandler(SchoolClassAlreadyRegisteredException.class)
+    public ResponseEntity<Object> handleSchoolClassAlreadyRegistered(SchoolClassAlreadyRegisteredException ex) {
+        return error(HttpStatus.CONFLICT, "TURMA_JA_CADASTRADA", ex.getMessage());
     }
 
     @ExceptionHandler(UserNotFoundException.class)

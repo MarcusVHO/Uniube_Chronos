@@ -486,10 +486,10 @@ Como administrador, quero cadastrar turmas das disciplinas
 para organizar os estudantes por período e turno.
 
 ## Critérios de aceitação
-- [ ] Turma vinculada a uma disciplina, com código, período e turno obrigatórios
-- [ ] Não repetir código e período na mesma disciplina
-- [ ] Campus e cidade herdados da disciplina
-- [ ] Listar turmas por disciplina e campus
+- [x] Turma vinculada a uma disciplina, com código, período (`AAAA.S`) e turno obrigatórios
+- [x] Não repetir código e período na mesma disciplina
+- [x] Campus e cidade herdados da disciplina
+- [x] Listar turmas por disciplina e campus
 
 ## Prioridade
 Alta
@@ -499,7 +499,7 @@ Alta
 - Regras de negócio: RN-CAD-003, RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** cadastrar e listar turmas
+- [x] **feat:** cadastrar e listar turmas
 
 ---
 
