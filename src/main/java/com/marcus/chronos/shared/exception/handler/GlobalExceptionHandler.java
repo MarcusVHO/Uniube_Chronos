@@ -7,9 +7,15 @@ import com.marcus.chronos.shared.exception.academic.DisciplineAlreadyRegisteredE
 import com.marcus.chronos.shared.exception.academic.DisciplineNotFoundException;
 import com.marcus.chronos.shared.exception.academic.CityAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.academic.CityNotFoundException;
+import com.marcus.chronos.shared.exception.academic.ProfessorLinkAlreadyRegisteredException;
+import com.marcus.chronos.shared.exception.academic.ProfessorNotLinkedToDisciplineException;
 import com.marcus.chronos.shared.exception.academic.SchoolClassAlreadyRegisteredException;
+import com.marcus.chronos.shared.exception.academic.SchoolClassNotFoundException;
 import com.marcus.chronos.shared.exception.academic.SubjectAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.academic.SubjectNotFoundException;
+import com.marcus.chronos.shared.exception.enrollment.EnrollmentAlreadyRequestedException;
+import com.marcus.chronos.shared.exception.enrollment.EnrollmentNotFoundException;
+import com.marcus.chronos.shared.exception.enrollment.InvalidEnrollmentStatusException;
 import com.marcus.chronos.shared.exception.user.EmailAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.user.RaAlreadyRegisteredException;
 import com.marcus.chronos.shared.exception.user.UserNotFoundException;
@@ -89,6 +95,36 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(SchoolClassAlreadyRegisteredException.class)
     public ResponseEntity<Object> handleSchoolClassAlreadyRegistered(SchoolClassAlreadyRegisteredException ex) {
         return error(HttpStatus.CONFLICT, "TURMA_JA_CADASTRADA", ex.getMessage());
+    }
+
+    @ExceptionHandler(ProfessorLinkAlreadyRegisteredException.class)
+    public ResponseEntity<Object> handleProfessorLinkAlreadyRegistered(ProfessorLinkAlreadyRegisteredException ex) {
+        return error(HttpStatus.CONFLICT, "VINCULO_JA_CADASTRADO", ex.getMessage());
+    }
+
+    @ExceptionHandler(SchoolClassNotFoundException.class)
+    public ResponseEntity<Object> handleSchoolClassNotFound(SchoolClassNotFoundException ex) {
+        return error(HttpStatus.NOT_FOUND, "TURMA_NAO_ENCONTRADA", ex.getMessage());
+    }
+
+    @ExceptionHandler(ProfessorNotLinkedToDisciplineException.class)
+    public ResponseEntity<Object> handleProfessorNotLinkedToDiscipline(ProfessorNotLinkedToDisciplineException ex) {
+        return error(HttpStatus.CONFLICT, "PROFESSOR_SEM_VINCULO_COM_DISCIPLINA", ex.getMessage());
+    }
+
+    @ExceptionHandler(EnrollmentAlreadyRequestedException.class)
+    public ResponseEntity<Object> handleEnrollmentAlreadyRequested(EnrollmentAlreadyRequestedException ex) {
+        return error(HttpStatus.CONFLICT, "ACOMPANHAMENTO_JA_SOLICITADO", ex.getMessage());
+    }
+
+    @ExceptionHandler(EnrollmentNotFoundException.class)
+    public ResponseEntity<Object> handleEnrollmentNotFound(EnrollmentNotFoundException ex) {
+        return error(HttpStatus.NOT_FOUND, "ACOMPANHAMENTO_NAO_ENCONTRADO", ex.getMessage());
+    }
+
+    @ExceptionHandler(InvalidEnrollmentStatusException.class)
+    public ResponseEntity<Object> handleInvalidEnrollmentStatus(InvalidEnrollmentStatusException ex) {
+        return error(HttpStatus.CONFLICT, "SITUACAO_INVALIDA", ex.getMessage());
     }
 
     @ExceptionHandler(UserNotFoundException.class)

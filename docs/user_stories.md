@@ -510,11 +510,11 @@ Como administrador, quero vincular professores às disciplinas e delegar turmas 
 para definir quem é responsável por cada turma.
 
 ## Critérios de aceitação
-- [ ] Apenas usuário `DOCENTE` e `ATIVO` pode ser vinculado
-- [ ] Turma só pode ser delegada a professor já vinculado à disciplina dela
-- [ ] Permitir mais de um professor na mesma disciplina ou turma
-- [ ] Teórica e prática da mesma matéria podem ter professores diferentes
-- [ ] Não repetir o mesmo vínculo
+- [x] Apenas usuário `DOCENTE` e `ATIVO` pode ser vinculado
+- [x] Turma só pode ser delegada a professor já vinculado à disciplina dela
+- [x] Permitir mais de um professor na mesma disciplina ou turma
+- [x] Teórica e prática da mesma matéria podem ter professores diferentes
+- [x] Não repetir o mesmo vínculo
 
 ## Prioridade
 Alta
@@ -524,8 +524,8 @@ Alta
 - Regras de negócio: RN-VIN-002, RN-VIN-003, RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** vincular professor à disciplina
-- [ ] **feat:** delegar turma ao professor
+- [x] **feat:** vincular professor à disciplina
+- [x] **feat:** delegar turma ao professor
 
 ---
 
@@ -538,11 +538,11 @@ Como estudante, quero solicitar e cancelar o acompanhamento de turmas
 para ver no calendário apenas as aulas que curso.
 
 ## Critérios de aceitação
-- [ ] Solicitação criada como `PENDING`, com origem `REQUEST`
-- [ ] Permitir turmas de campi e cidades diferentes
-- [ ] Não permitir solicitação repetida; rejeitada ou cancelada pode ser reenviada
-- [ ] Estudante cancela apenas o próprio acompanhamento
-- [ ] Estudante consulta a situação das suas solicitações
+- [x] Solicitação criada como `PENDING`, com origem `REQUEST`
+- [x] Permitir turmas de campi e cidades diferentes
+- [x] Não permitir solicitação repetida; rejeitada ou cancelada pode ser reenviada
+- [x] Estudante cancela apenas o próprio acompanhamento
+- [x] Estudante consulta a situação das suas solicitações
 
 ## Prioridade
 Alta
@@ -552,8 +552,8 @@ Alta
 - Regras de negócio: RN-CAL-004, RN-APR-001, RN-ACS-001
 
 ## Tasks
-- [ ] **feat:** solicitar e listar acompanhamentos
-- [ ] **feat:** cancelar acompanhamento
+- [x] **feat:** solicitar e listar acompanhamentos
+- [x] **feat:** cancelar acompanhamento
 
 ---
 

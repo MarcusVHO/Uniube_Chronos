@@ -27,6 +27,9 @@ class DisciplineApiDocsTest {
                 .andExpect(jsonPath("$.paths['/disciplinas'].post.responses['400']").exists())
                 .andExpect(jsonPath("$.paths['/disciplinas'].post.responses['404']").exists())
                 .andExpect(jsonPath("$.paths['/disciplinas'].post.responses['409']").exists())
-                .andExpect(jsonPath("$.paths['/disciplinas'].get.responses['200']").exists());
+                .andExpect(jsonPath("$.paths['/disciplinas'].get.responses['200']").exists())
+                .andExpect(jsonPath("$.paths['/disciplinas/{disciplineId}/professores'].post.responses['201']").exists())
+                .andExpect(jsonPath("$.paths['/disciplinas/{disciplineId}/professores'].post.responses['404']").exists())
+                .andExpect(jsonPath("$.paths['/disciplinas/{disciplineId}/professores'].post.responses['409']").exists());
     }
 }

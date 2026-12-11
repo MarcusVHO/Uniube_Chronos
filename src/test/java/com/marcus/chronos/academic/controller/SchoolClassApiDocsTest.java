@@ -27,6 +27,9 @@ class SchoolClassApiDocsTest {
                 .andExpect(jsonPath("$.paths['/turmas'].post.responses['400']").exists())
                 .andExpect(jsonPath("$.paths['/turmas'].post.responses['404']").exists())
                 .andExpect(jsonPath("$.paths['/turmas'].post.responses['409']").exists())
-                .andExpect(jsonPath("$.paths['/turmas'].get.responses['200']").exists());
+                .andExpect(jsonPath("$.paths['/turmas'].get.responses['200']").exists())
+                .andExpect(jsonPath("$.paths['/turmas/{classId}/professores'].post.responses['201']").exists())
+                .andExpect(jsonPath("$.paths['/turmas/{classId}/professores'].post.responses['404']").exists())
+                .andExpect(jsonPath("$.paths['/turmas/{classId}/professores'].post.responses['409']").exists());
     }
 }

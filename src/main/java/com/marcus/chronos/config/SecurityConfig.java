@@ -20,6 +20,7 @@ public class SecurityConfig {
 
     private static final String ADMIN = "ADMIN";
     private static final String MANAGER = "GESTOR";
+    private static final String STUDENT = "ESTUDANTE";
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, ActiveUserJwtConverter jwtConverter) throws Exception {
@@ -40,6 +41,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/cidades").hasRole(ADMIN)
                         .requestMatchers(HttpMethod.GET, "/cidades", "/campi", "/materias", "/disciplinas", "/turmas").authenticated()
                         .requestMatchers(HttpMethod.POST, "/campi", "/materias", "/disciplinas", "/turmas").hasRole(ADMIN)
+                        .requestMatchers(HttpMethod.POST, "/acompanhamentos").hasRole(STUDENT)
+                        .requestMatchers(HttpMethod.GET, "/acompanhamentos").hasRole(STUDENT)
+                        .requestMatchers(HttpMethod.PATCH, "/acompanhamentos/*/cancelar").hasRole(STUDENT)
+                        .requestMatchers(HttpMethod.POST, "/disciplinas/*/professores", "/turmas/*/professores").hasRole(ADMIN)
                         .requestMatchers(HttpMethod.POST, "/users/professores", "/users/gestores",
                                 "/users/administradores", "/users/estudantes/aprovacao-em-massa").hasRole(ADMIN)
                         .requestMatchers(HttpMethod.PATCH, "/users/*/aprovar", "/users/*/rejeitar").hasRole(ADMIN)
